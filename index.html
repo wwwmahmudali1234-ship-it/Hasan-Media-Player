@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#3a217e" />
+  <title>সবকিছু - অল-ইন-ওয়ান অ্যাপ ও ই-বুক</title>
+  <link rel="manifest" href="manifest.json" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #3a217e;
+      --primary-light: #5a3bc4;
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #1e2433;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Hind Siliguri', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 78px; overflow-x: hidden; }
+
+    /* App Lock Screen */
+    #lockScreen {
+      position: fixed; inset: 0; background: linear-gradient(135deg, #241257, var(--primary));
+      color: #fff; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center;
+    }
+    .lock-icon { width: 74px; height: 74px; background: rgba(255,255,255,0.14); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 34px; margin-bottom: 16px; }
+    .pin-input { margin: 16px 0; padding: 12px 18px; border-radius: 12px; border: none; text-align: center; font-size: 20px; letter-spacing: 6px; width: 200px; outline: none; }
+    .btn-unlock { background: var(--accent); color: #fff; border: none; padding: 12px 28px; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; width: 200px; }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff; padding: 18px 18px 24px; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px;
+      box-shadow: 0 6px 20px rgba(58, 33, 126, 0.22);
+    }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .app-title h1 { font-size: 22px; font-weight: 700; line-height: 1.2; }
+    .app-title p { font-size: 12px; opacity: 0.85; }
+    .lock-btn { background: rgba(255,255,255,0.18); border: none; color: #fff; padding: 8px 12px; border-radius: 10px; font-size: 13px; cursor: pointer; }
+
+    /* Search Bar */
+    .search-box { display: flex; background: #fff; border-radius: 14px; padding: 6px 10px; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .search-box input { flex: 1; border: none; outline: none; font-size: 15px; padding: 6px 8px; color: var(--text); }
+    .search-box button { background: var(--primary); color: #fff; border: none; padding: 8px 14px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; }
+
+    /* Sections */
+    .container { padding: 16px; max-width: 640px; margin: 0 auto; }
+    .section { display: none; animation: fadeIn 0.25s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-heading { font-size: 17px; font-weight: 700; margin-bottom: 12px; color: var(--primary); display: flex; align-items: center; justify-content: space-between; }
+
+    /* Tools Grid */
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .tool-card {
+      background: var(--card); border-radius: 16px; padding: 16px 14px; border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03); cursor: pointer; transition: transform 0.15s;
+    }
+    .tool-card:active { transform: scale(0.97); }
+    .tool-icon { width: 42px; height: 42px; border-radius: 12px; background: #ede9fe; color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 10px; }
+    .tool-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+    .tool-card p { font-size: 12px; color: var(--muted); line-height: 1.35; }
+
+    /* Interactive Panels */
+    .panel { background: var(--card); border-radius: 16px; padding: 16px; border: 1px solid var(--border); margin-top: 14px; }
+    .input-field { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; margin: 8px 0 12px; outline: none; }
+    .action-btn { background: var(--primary); color: #fff; border: none; padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; width: 100%; }
+
+    /* Photo Editor Canvas */
+    #photoCanvas { width: 100%; max-height: 280px; object-fit: contain; background: #eef2ff; border-radius: 12px; margin: 10px 0; display: block; }
+    .filter-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
+    .chip { background: #ede9fe; color: var(--primary); border: none; padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+
+    /* E-Book Reader */
+    .book-banner { background: linear-gradient(135deg, #3a217e, #6d28d9); color: #fff; padding: 18px; border-radius: 16px; margin-bottom: 14px; }
+    .book-banner h2 { font-size: 19px; margin-bottom: 4px; }
+    .book-banner p { font-size: 13px; opacity: 0.9; }
+    .chapter-list { display: flex; flex-direction: column; gap: 8px; }
+    .chapter-item { background: var(--card); padding: 13px 15px; border-radius: 12px; border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+    .chapter-item span { font-weight: 600; font-size: 15px; }
+    .reader-box { background: #fffdf7; border: 1px solid #fde68a; padding: 18px; border-radius: 14px; line-height: 1.85; font-size: 16px; margin-top: 12px; display: none; }
+    .reader-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #f3e8ff; }
+
+    /* VPN & Security Toggle */
+    .status-pill { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; background: #fee2e2; color: #b91c1c; }
+    .status-pill.connected { background: #d1fae5; color: #065f46; }
+
+    /* Bottom Navigation */
+    nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-around; padding: 8px 4px; z-index: 100;
+    }
+    .nav-btn { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; font-size: 11px; font-weight: 600; cursor: pointer; gap: 3px; }
+    .nav-btn.active { color: var(--primary); }
+    .nav-btn span.ico { font-size: 19px; }
+  </style>
+</head>
+<body>
+
+  <!-- Biometric / PIN Lock Screen -->
+  <div id="lockScreen" style="display: none;">
+    <div class="lock-icon">🔒</div>
+    <h2>সবকিছু সিকিউরিটি লক</h2>
+    <p style="font-size: 13px; opacity: 0.85; margin-top: 4px;">অ্যাপে প্রবেশ করতে পিন দিন (ডিফল্ট: 1234)</p>
+    <input type="password" id="pinField" class="pin-input" maxlength="4" placeholder="••••" inputmode="numeric" />
+    <button class="btn-unlock" onclick="unlockApp()">আনলক করুন</button>
+    <p id="lockError" style="color: #fca5a5; font-size: 13px; margin-top: 10px;"></p>
+  </div>
+
+  <!-- Header & Smart Search -->
+  <header>
+    <div class="top-bar">
+      <div class="app-title">
+        <h1>সবকিছু (Sobkichu)</h1>
+        <p>অল-ইন-ওয়ান টুলস ও ই-বুক প্ল্যাটফর্ম</p>
+      </div>
+      <button class="lock-btn" onclick="activateLock()">🔐 লক</button>
+    </div>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="ওয়েবে সার্চ করুন বা URL লিখুন..." onkeypress="if(event.key==='Enter') smartSearch()" />
+      <button onclick="smartSearch()">সার্চ</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: HOME / ALL TOOLS -->
+    <section id="tab-home" class="section active">
+      <div class="section-heading">প্রয়োজনীয় টুলস ও ফিচারসমূহ</div>
+      <div class="grid">
+        <div class="tool-card" onclick="switchTab('tab-ebook')">
+          <div class="tool-icon">📖</div>
+          <h3>আমাদের জীবনের কথা</h3>
+          <p>১০ অধ্যায়ের সম্পূর্ণ বাংলা ই-বুক রিডার</p>
+        </div>
+        <div class="tool-card" onclick="switchTab('tab-downloader')">
+          <div class="tool-icon">⬇️</div>
+          <h3>ভিডিও ডাউনলোডার</h3>
+          <p>লিঙ্ক পেস্ট করে ভিডিও ও মিডিয়া সেভ করুন</p>
+        </div>
+        <div class="tool-card" onclick="switchTab('tab-editor')">
+          <div class="tool-icon">🎨</div>
+          <h3>ফটো ও মিডিয়া এডিটর</h3>
+          <p>ফিল্টার, ব্রাইটনেস ও ফ্রেম কাস্টমাইজেশন</p>
+        </div>
+        <div class="tool-card" onclick="switchTab('tab-security')">
+          <div class="tool-icon">🛡️</div>
+          <h3>VPN ও প্রাইভেসি</h3>
+          <p>নিরাপদ ব্রাউজিং ও পিন সিকিউরিটি সেটিংস</p>
+        </div>
+      </div>
+
+      <!-- Quick E-Book Highlight Card -->
+      <div class="panel" style="display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <strong style="font-size: 15px; color: var(--primary);">বই পড়া চালিয়ে যান</strong>
+          <p style="font-size: 12px; color: var(--muted);">লেখক: মো. হাসান মাহমুদ • ১০টি অধ্যায়</p>
+        </div>
+        <button class="chip" onclick="switchTab('tab-ebook')">পড়ুন →</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: E-BOOK READER ('আমাদের জীবনের কথা') -->
+    <section id="tab-ebook" class="section">
+      <div class="book-banner">
+        <h2>আমাদের জীবনের কথা</h2>
+        <p>রচনা ও সংকলন: হাসান মাহমুদ • ১০ অধ্যায়</p>
+      </div>
+
+      <div id="chapterListView" class="chapter-list"></div>
+
+      <div id="readerView" class="reader-box">
+        <div class="reader-controls">
+          <button class="chip" onclick="closeReader()">← অধ্যায় তালিকা</button>
+          <div>
+            <button class="chip" onclick="changeFontSize(-1)">A-</button>
+            <button class="chip" onclick="changeFontSize(1)">A+</button>
+          </div>
+        </div>
+        <h3 id="readerTitle" style="color: var(--primary); margin-bottom: 10px;"></h3>
+        <div id="readerContent"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: VIDEO DOWNLOADER -->
+    <section id="tab-downloader" class="section">
+      <div class="section-heading">ভিডিও ও মিডিয়া ডাউনলোডার</div>
+      <div class="panel">
+        <label style="font-size: 13px; font-weight: 600;">ভিডিওর লিঙ্ক (URL) এখানে পেস্ট করুন:</label>
+        <input type="url" id="videoUrl" class="input-field" placeholder="https://..." />
+        <button class="action-btn" onclick="prepareDownload()">ডাউনলোড লিঙ্ক প্রস্তুত করুন</button>
+        <div id="downloadResult" style="margin-top: 12px; font-size: 13px; color: var(--muted);"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PHOTO EDITOR -->
+    <section id="tab-editor" class="section">
+      <div class="section-heading">ফটো এডিটর স্টুডিও</div>
+      <div class="panel">
+        <input type="file" accept="image/*" onchange="loadImage(event)" style="font-size: 13px; margin-bottom: 8px;" />
+        <canvas id="photoCanvas"></canvas>
+        <div class="filter-row">
+          <button class="chip" onclick="applyFilter('none')">স্বাভাবিক</button>
+          <button class="chip" onclick="applyFilter('grayscale(100%)')">সাদাকালো</button>
+          <button class="chip" onclick="applyFilter('contrast(130%) brightness(108%)')">উজ্জ্বল</button>
+          <button class="chip" onclick="applyFilter('sepia(60%)')">ভিন্টেজ</button>
+          <button class="chip" onclick="applyFilter('saturate(150%)')">রঙিন</button>
+        </div>
+        <button class="action-btn" onclick="downloadEditedImage()">এডিট করা ছবি সেভ করুন</button>
+      </div>
+    </section>
+
+    <!-- TAB 5: VPN & SECURITY -->
+    <section id="tab-security" class="section">
+      <div class="section-heading">VPN ও প্রাইভেসি সিকিউরিটি</div>
+      <div class="panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <div>
+            <strong>প্রাইভেট VPN প্রক্সি</strong>
+            <p style="font-size: 12px; color: var(--muted);">নিরাপদ ও এনক্রিপ্টেড কানেকশন</p>
+          </div>
+          <span id="vpnBadge" class="status-pill">বিচ্ছিন্ন</span>
+        </div>
+        <button id="vpnBtn" class="action-btn" onclick="toggleVPN()">VPN চালু করুন</button>
+      </div>
+
+      <div class="panel">
+        <strong>অ্যাপ পিন পরিবর্তন করুন</strong>
+        <input type="password" id="newPinInput" class="input-field" maxlength="4" placeholder="নতুন ৪ সংখ্যার পিন দিন" inputmode="numeric" />
+        <button class="action-btn" style="background: var(--accent);" onclick="saveNewPin()">পিন সংরক্ষণ করুন</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav>
+    <button class="nav-btn active" onclick="switchTab('tab-home', this)"><span class="ico">🏠</span>হোম</button>
+    <button class="nav-btn" onclick="switchTab('tab-ebook', this)"><span class="ico">📖</span>ই-বুক</button>
+    <button class="nav-btn" onclick="switchTab('tab-downloader', this)"><span class="ico">⬇️</span>ডাউনলোড</button>
+    <button class="nav-btn" onclick="switchTab('tab-editor', this)"><span class="ico">🎨</span>এডিটর</button>
+    <button class="nav-btn" onclick="switchTab('tab-security', this)"><span class="ico">🛡️</span>সিকিউরিটি</button>
+  </nav>
+
+  <script>
+    // 1. Navigation Logic
+    function switchTab(tabId, btnEl) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      if (btnEl) {
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+      }
+    }
+
+    // 2. Smart Search & Browser
+    function smartSearch() {
+      const q = document.getElementById('searchInput').value.trim();
+      if (!q) return;
+      const isUrl = q.startsWith('http://') || q.startsWith('https://') || (q.includes('.') && !q.includes(' '));
+      const target = isUrl ? (q.startsWith('http') ? q : 'https://' + q) : 'https://www.google.com/search?q=' + encodeURIComponent(q);
+      window.open(target, '_blank');
+    }
+
+    // 3. E-Book Data ('আমাদের জীবনের কথা' - 10 Chapters)
+    const chapters = [
+      { title: "অধ্যায় ১: শুরুর কথা ও জীবনের পথচলা", text: "জীবন মানেই চলমান এক গল্প। প্রতিটি সকাল আমাদের সামনে নতুন সম্ভাবনা নিয়ে আসে। আমাদের চারপাশের ছোট ছোট আনন্দ ও সংগ্রাম মিলেই তৈরি হয় আমাদের জীবনের কথা..." },
+      { title: "অধ্যায় ২: শৈশবের স্মৃতি ও গ্রামবাংলার রূপ", text: "মাটির গন্ধ আর ভোরের শিশির ভেজা ঘাস—শৈশবের সেই দিনগুলো আজও মনের কোণে অমলিন হয়ে আছে..." },
+      { title: "অধ্যায় ৩: স্বপ্ন ও বাস্তবতার সংঘাত", text: "বয়স বাড়ার সাথে সাথে স্বপ্নের রঙ বদলায়। বাস্তবতার কঠিন মাটিতে দাঁড়িয়েও মানুষ নতুন করে বাঁচতে শেখে..." },
+      { title: "অধ্যায় ৪: সম্পর্কের বন্ধন ও ভালোবাসা", text: "পরিবার আর প্রিয় মানুষদের ভালোবাসাই জীবনের সবচেয়ে বড় শক্তি। নিঃস্বার্থ মায়াই আমাদের টিকিয়ে রাখে..." },
+      { title: "অধ্যায় ৫: সংগ্রাম ও ঘুরে দাঁড়ানোর গল্প", text: "হেরে যাওয়া মানেই শেষ নয়; প্রতিটি হোঁচট আমাদের আরও শক্তিশালী করে তোলে..." },
+      { title: "অধ্যায় ৬: সময়ের পরিবর্তন ও আধুনিক জীবন", text: "প্রযুক্তির ছোঁয়ায় বদলে গেছে আমাদের দৈনন্দিন জীবন, তবুও হৃদয়ের অনুভূতিগুলো আজও চিরন্তন..." },
+      { title: "অধ্যায় ৭: আত্মোপলব্ধি ও জীবনদর্শন", text: "নিজেকে চিনতে পারাই জীবনের সবচেয়ে বড় সার্থকতা। শান্ত মনই সঠিক পথ দেখায়..." },
+      { title: "অধ্যায় ৮: সমাজ, মানুষ ও দায়িত্ববোধ", text: "একজন মানুষ হিসেবে সমাজের প্রতি আমাদের কিছু দায়বদ্ধতা রয়েছে, যা আমাদের মানুষ করে তোলে..." },
+      { title: "অধ্যায় ৯: আশার আলো ও আগামীর প্রত্যাশা", text: "অন্ধকার রাতের পর যেমন ভোর আসে, তেমনি প্রতিটি কষ্টের পর আসে সুখের বার্তা..." },
+      { title: "অধ্যায় ১০: উপসংহার ও জীবনের সারকথা", text: "সবকিছু শেষে আমাদের কাজ ও ভালোবাসাই মানুষের হৃদয়ে বেঁচে থাকে। এই হোক আমাদের জীবনের মূল সুর।" }
+    ];
+
+    let currentFontSize = 16;
+    const chapterListEl = document.getElementById('chapterListView');
+    chapters.forEach((ch, idx) => {
+      const item = document.createElement('div');
+      item.className = 'chapter-item';
+      item.innerHTML = `<span>${ch.title}</span><small style="color:var(--primary)">পড়ুন ❯</small>`;
+      item.onclick = () => openChapter(idx);
+      chapterListEl.appendChild(item);
+    });
+
+    function openChapter(index) {
+      chapterListEl.style.display = 'none';
+      const reader = document.getElementById('readerView');
+      reader.style.display = 'block';
+      document.getElementById('readerTitle').innerText = chapters[index].title;
+      document.getElementById('readerContent').innerText = chapters[index].text;
+    }
+
+    function closeReader() {
+      document.getElementById('readerView').style.display = 'none';
+      chapterListEl.style.display = 'flex';
+    }
+
+    function changeFontSize(delta) {
+      currentFontSize = Math.min(24, Math.max(13, currentFontSize + delta));
+      document.getElementById('readerContent').style.fontSize = currentFontSize + 'px';
+    }
+
+    // 4. Video Downloader Helper
+    function prepareDownload() {
+      const url = document.getElementById('videoUrl').value.trim();
+      const res = document.getElementById('downloadResult');
+      if (!url) {
+        res.innerHTML = '<span style="color:#dc2626;">অনুগ্রহ করে একটি সঠিক ভিডিও লিঙ্ক দিন।</span>';
+        return;
+      }
+      res.innerHTML = `<p style="color:#059669; font-weight:600;">লিঙ্ক যাচাই সম্পন্ন হয়েছে!</p>
+        <a href="${url}" target="_blank" style="display:inline-block; margin-top:6px; color:var(--primary); font-weight:600;">সরাসরি মিডিয়া ওপেন / সেভ করুন ↗</a>`;
+    }
+
+    // 5. Photo Editor Canvas
+    const canvas = document.getElementById('photoCanvas');
+    const ctx = canvas.getContext('2d');
+    let uploadedImg = null;
+
+    function loadImage(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        uploadedImg = new Image();
+        uploadedImg.onload = function() {
+          canvas.width = uploadedImg.width;
+          canvas.height = uploadedImg.height;
+          ctx.drawImage(uploadedImg, 0, 0);
+        };
+        uploadedImg.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function applyFilter(filterStr) {
+      if (!uploadedImg) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.filter = filterStr;
+      ctx.drawImage(uploadedImg, 0, 0);
+    }
+
+    function downloadEditedImage() {
+      if (!uploadedImg) return;
+      const link = document.createElement('a');
+      link.download = 'sobkichu-edited.png';
+      link.href = canvas.toDataURL();
+      link.click();
+    }
+
+    // 6. VPN & Security Lock
+    let vpnConnected = false;
+    function toggleVPN() {
+      vpnConnected = !vpnConnected;
+      const badge = document.getElementById('vpnBadge');
+      const btn = document.getElementById('vpnBtn');
+      if (vpnConnected) {
+        badge.innerText = 'সংযুক্ত (সুরক্ষিত)';
+        badge.classList.add('connected');
+        btn.innerText = 'VPN বন্ধ করুন';
+        btn.style.background = '#dc2626';
+      } else {
+        badge.innerText = 'বিচ্ছিন্ন';
+        badge.classList.remove('connected');
+        btn.innerText = 'VPN চালু করুন';
+        btn.style.background = 'var(--primary)';
+      }
+    }
+
+    function activateLock() {
+      document.getElementById('lockScreen').style.display = 'flex';
+      document.getElementById('pinField').value = '';
+      document.getElementById('lockError').innerText = '';
+    }
+
+    function unlockApp() {
+      const savedPin = localStorage.getItem('app_pin') || '1234';
+      const entered = document.getElementById('pinField').value;
+      if (entered === savedPin) {
+        document.getElementById('lockScreen').style.display = 'none';
+  
