@@ -1,146 +1,250 @@
 <!DOCTYPE html>
-<html lang="bn"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07163a">
 <title>Zenovia World</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#071634">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-:root{--bg:#071634;--card:#0f2a5e;--card2:#16367a;--gold:#F5B82E;--ink:#ffffff;--mute:#b5c6e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+:root{--bg:#07163a;--card:#10295f;--line:#1e3a7a;--gold:#f7b92f;--tx:#eef2ff;--mu:#8fa3d1}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;font-size:16px;line-height:1.6}
-body{min-height:100vh;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
-#wm{position:fixed;left:50%;top:50%;width:min(86vw,460px);transform:translate(-50%,-50%);opacity:.07;pointer-events:none;z-index:0}
-header{position:relative;z-index:1;display:flex;align-items:center;gap:10px;padding:14px 16px}
-header img{width:38px;height:38px}
-header b{font-size:18px;color:var(--gold);font-weight:600}
-main{position:relative;z-index:1;padding:0 16px 16px;max-width:640px;margin:0 auto}
-section{display:none}section.on{display:block}
-h2{font-size:20px;margin:6px 0 12px;font-weight:600}
-input,select,textarea,button{font:inherit;color:var(--ink)}
-input,select,textarea{width:100%;background:var(--card);border:1px solid #2a4a8a;border-radius:10px;padding:11px 12px;margin-bottom:10px}
-input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
-::placeholder{color:#8fa4cf}
-.btn{background:var(--gold);color:#071634;border:0;border-radius:10px;padding:11px 16px;font-weight:600;cursor:pointer;min-height:44px}
-.btn.g{background:var(--card2);color:var(--ink)}
-.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.book{background:var(--card);border-radius:12px;overflow:hidden}
-.cov{height:120px;display:flex;align-items:flex-end;padding:10px;font-weight:600;font-size:15px;line-height:1.3}
-.bi{padding:8px 10px 10px;font-size:13px;color:var(--mute)}
-.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:20px;background:#2a4a8a;margin-top:4px}
-.tag.ok{background:#1f6b3a}
-.box{background:var(--card);border-radius:12px;padding:12px;margin-bottom:12px}
-video{width:100%;max-height:60vh;background:#000;border-radius:12px;display:block}
-.vw{position:relative}
-#ov{position:absolute;left:8px;right:8px;bottom:14%;text-align:center;font-weight:700;font-size:20px;text-shadow:0 1px 4px #000;pointer-events:none}
-.msg{font-size:14px;color:var(--mute);margin:6px 0}.msg.err{color:#ffb4a8}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#040d22;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid #1b3470}
-nav button{background:none;border:0;color:var(--mute);font-size:12px;padding:4px;min-height:48px;cursor:pointer}
-nav button svg{display:block;margin:0 auto 2px;width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body{margin:0;touch-action:pan-y;background:var(--bg);color:var(--tx);font-family:"Noto Sans Bengali",system-ui,sans-serif;min-height:100vh;padding-bottom:70px}
+header{display:flex;align-items:center;gap:8px;padding:12px 14px;color:var(--gold);font-weight:600}
+header img{width:30px;height:30px;border-radius:50%}
+main{max-width:520px;margin:0 auto;padding:0 16px}
+h2{font-size:17px;margin:8px 0 12px}
+input,textarea,button,select{font:inherit;color:var(--tx)}
+input[type=text],input[type=url],textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px;margin-bottom:9px}
+input[type=file]{display:none}
+.pick{display:block;border:1.5px dashed var(--gold);border-radius:8px;padding:12px;text-align:center;color:var(--gold);margin-bottom:9px;cursor:pointer}
+.btn{width:100%;background:var(--gold);color:#1a1a1a;border:0;border-radius:8px;padding:11px;font-weight:600;cursor:pointer}
+.btn.sm{width:auto;padding:7px 12px}
+.ghost{background:none;border:1px solid var(--line);color:var(--tx)}
+.chk{display:flex;gap:8px;align-items:center;font-size:13px;margin:4px 0 12px}
+.book{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px;margin-bottom:8px}
+.book b{display:block}.book small{color:var(--mu)}
+.empty{color:var(--mu);text-align:center;padding:30px 0}
+video{width:100%;border-radius:8px;background:#000;margin-bottom:9px}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:9px}
+.row label{font-size:13px;color:var(--mu);min-width:62px}
+.row input,.row select{flex:1;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#050f28;border-top:1px solid var(--line)}
+nav button{flex:1;background:none;border:0;color:var(--mu);padding:10px 0;font-size:12px;cursor:pointer}
 nav button.on{color:var(--gold)}
-#sp{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s}
-#sp img{width:min(70vw,320px)}#sp p{margin:0;color:var(--mute);font-size:14px}
-#sp.out{opacity:0;pointer-events:none}
-.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-bottom:12px}.chk input{width:22px;height:22px;margin:2px 0 0;flex:none}
-@media (prefers-reduced-motion:reduce){#sp{transition:none}}
-</style></head><body>
-<div id="sp"><img id="L" alt="Zenovia World" src="logo.png"><p>Books for a Better Tomorrow</p></div>
-<img id="wm" alt="" aria-hidden="true">
-<header><img id="hl" alt=""><b>Zenovia World</b><button class="btn" id="ins" hidden style="margin-left:auto;min-height:36px;padding:6px 12px;font-size:14px">ইনস্টল</button></header>
+nav span{display:block;font-size:18px}
+.tab{display:none}.tab.on{display:block}
+#reader{position:fixed;inset:0;background:var(--bg);z-index:9;display:none;flex-direction:column}
+#reader.on{display:flex}
+#reader .bar{display:flex;gap:8px;padding:10px;align-items:center}
+#reader .bar b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#reader iframe,#reader pre{flex:1;border:0;width:100%;background:#fff;color:#111;margin:0;padding:10px;overflow:auto;white-space:pre-wrap}
+#toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--gold);color:#111;padding:9px 16px;border-radius:20px;font-size:13px;display:none;z-index:10}
+</style>
+</head>
+<body>
+<header><img src="logo.png" alt="" onerror="this.style.display='none'">Zenovia World</header>
 <main>
-<section id="s-books" class="on">
-<h2>আমার লাইব্রেরি</h2>
-<input id="q" type="search" placeholder="বই বা লেখকের নাম খুঁজুন">
-<div id="bg" class="grid"></div>
+
+<section id="t-books" class="tab on">
+  <h2>আমার বইয়ের তালিকা</h2>
+  <label class="pick" for="libFile">+ ফাইল থেকে বই আনুন (PDF / EPUB / TXT)</label>
+  <input type="file" id="libFile" accept=".pdf,.epub,.txt,application/pdf" multiple>
+  <div id="list"></div>
 </section>
-<section id="s-video">
-<h2>ভিডিও প্লেয়ার</h2>
-<input id="vu" type="url" placeholder="https://example.com/video.mp4">
-<div class="row"><button class="btn" id="vp">চালান</button><button class="btn g" id="vf">ফোন থেকে বাছুন</button></div>
-<input id="vfi" type="file" accept="video/*" hidden>
-<p class="msg" id="vm">সরাসরি MP4 বা WebM লিংক দিন।</p>
-<video id="v" controls playsinline></video>
-<div class="box" style="margin-top:10px">
-<div class="row"><select id="vs" aria-label="গতি"><option value="0.5">০.৫x</option><option value="1" selected>১x</option><option value="1.5">১.৫x</option><option value="2">২x</option></select><button class="btn g" id="pip">ছোট উইন্ডো</button></div>
-<label for="br">উজ্জ্বলতা</label><input id="br" type="range" min="50" max="150" value="100" style="padding:0;border:0;background:none">
-<label for="ct">কনট্রাস্ট</label><input id="ct" type="range" min="50" max="150" value="100" style="padding:0;border:0;background:none">
-<p class="msg">ডাবল ট্যাপ: ডান পাশে ১০ সেকেন্ড সামনে, বাঁ পাশে ১০ সেকেন্ড পেছনে।</p>
-</div>
+
+<section id="t-video" class="tab">
+  <h2>ভিডিও দেখুন</h2>
+  <label class="pick" for="vFile">+ ফোন থেকে সব ভিডিও একসাথে আনুন (একবারই)</label>
+  <input type="file" id="vFile" accept="video/*" multiple>
+  <input type="url" id="vUrl" placeholder="অথবা ভিডিও লিংক (.mp4 / .webm)">
+  <button class="btn ghost" id="vGo" style="margin-bottom:10px">লিংক থেকে চালান</button>
+  <video id="player" controls playsinline></video>
+  <div id="vList"></div>
 </section>
-<section id="s-edit">
-<h2>হালকা এডিট</h2>
-<button class="btn g" id="ef" style="width:100%;margin-bottom:10px">ভিডিও বাছুন</button>
-<input id="efi" type="file" accept="video/*" hidden>
-<div class="vw"><video id="ev" controls playsinline></video><div id="ov"></div></div>
-<div class="box" style="margin-top:10px">
-<div class="row"><div><label for="st">শুরু (সেকেন্ড)</label><input id="st" type="number" min="0" step="0.1" value="0"></div><div><label for="en">শেষ (সেকেন্ড)</label><input id="en" type="number" min="0" step="0.1" value="5"></div></div>
-<input id="tx" type="text" placeholder="ভিডিওর ওপরে লেখা">
-<div class="row"><button class="btn" id="cp">ক্লিপ চালান</button><button class="btn g" id="mk">বর্তমান সময় শুরু করুন</button></div>
-<p class="msg">এটি প্রিভিউ। এডিট করা ভিডিও সেভ করা পরের ধাপে আসবে।</p>
-</div>
+
+<section id="t-edit" class="tab">
+  <h2>ভিডিও এডিট</h2>
+  <label class="pick" for="eFile">+ এডিটের জন্য ভিডিও বাছাই করুন</label>
+  <input type="file" id="eFile" accept="video/*">
+  <video id="eVid" controls playsinline></video>
+  <div class="row"><label>শুরু (সে.)</label><input type="number" id="eS" value="0" min="0" step="0.1"></div>
+  <div class="row"><label>শেষ (সে.)</label><input type="number" id="eE" value="0" min="0" step="0.1"></div>
+  <div class="row"><label>গতি</label>
+    <select id="eSp"><option value="0.5">০.৫x</option><option value="1" selected>১x</option><option value="1.5">১.৫x</option><option value="2">২x</option></select></div>
+  <button class="btn" id="eRec">কেটে সংরক্ষণ করুন</button>
+  <p style="color:var(--mu);font-size:12px">কাটা অংশ চলার সময়ই রেকর্ড হয়, তাই কাটা অংশের সমান সময় লাগবে। ফাইল .webm হিসেবে নামবে।</p>
 </section>
-<section id="s-pub">
-<h2>নিজের বই প্রকাশ</h2>
-<input id="bt" type="text" placeholder="বইয়ের নাম">
-<input id="ba" type="text" placeholder="লেখকের নাম">
-<textarea id="bd" rows="3" placeholder="বইয়ের সংক্ষিপ্ত বিবরণ"></textarea>
-<input id="bf" type="url" placeholder="PDF বা পড়ার লিংক (ঐচ্ছিক)">
-<label class="chk"><input id="bc" type="checkbox"><span>এই বই আমার নিজের লেখা এবং প্রকাশের অধিকার আমার আছে।</span></label>
-<button class="btn" id="bs" style="width:100%">জমা দিন</button>
-<p class="msg" id="bm"></p>
+
+<section id="t-pub" class="tab">
+  <h2>নিজের বই প্রকাশ</h2>
+  <input type="text" id="pTitle" placeholder="বইয়ের নাম">
+  <input type="text" id="pAuthor" placeholder="লেখকের নাম">
+  <textarea id="pDesc" rows="4" placeholder="বইয়ের সংক্ষিপ্ত বিবরণ"></textarea>
+  <label class="pick" for="pFile" id="pLabel">+ ফোন থেকে PDF ফাইল বাছাই করুন</label>
+  <input type="file" id="pFile" accept=".pdf,.epub,.txt,application/pdf">
+  <input type="url" id="pLink" placeholder="PDF বা পড়ার লিংক (ঐচ্ছিক)">
+  <label class="chk"><input type="checkbox" id="pOwn"> এই বই আমার নিজের লেখা এবং প্রকাশের অধিকার আমার আছে।</label>
+  <button class="btn" id="pGo">জমা দিন</button>
 </section>
+
 </main>
+
+<div id="reader">
+  <div class="bar"><button class="btn sm ghost" id="rClose">← ফিরুন</button><b id="rTitle"></b><a class="btn sm" id="rOpen" target="_blank" style="text-decoration:none">খুলুন</a></div>
+  <iframe id="rFrame"></iframe><pre id="rText" style="display:none"></pre>
+</div>
+<div id="toast"></div>
+
 <nav>
-<button data-t="books" class="on"><svg viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg>বই</button>
-<button data-t="video"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>ভিডিও</button>
-<button data-t="edit"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5L20 18M8.5 15.5L20 6"/></svg>এডিট</button>
-<button data-t="pub"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg>প্রকাশ</button>
+  <button data-t="books" class="on"><span>📖</span>বই</button>
+  <button data-t="video"><span>▶</span>ভিডিও</button>
+  <button data-t="edit"><span>✂</span>এডিট</button>
+  <button data-t="pub"><span>✎</span>প্রকাশ</button>
 </nav>
+
 <script>
-var $=function(i){return document.getElementById(i)};
-var LG=$("L").src;$("wm").src=LG;$("hl").src=LG;
-function out(){$("sp").classList.add("out")}
-setTimeout(out,1800);$("sp").onclick=out;
-var K="zw_books",SEED=[{t:"নমুনা বই ১",a:"Zenovia World",ok:1,c:"#F5B82E",k:"#071634"},{t:"নমুনা বই ২",a:"Zenovia World",ok:1,c:"#2E6FD8",k:"#fff"},{t:"নমুনা বই ৩",a:"Zenovia World",ok:1,c:"#1B3A7A",k:"#fff"}];
-function load(){try{var r=localStorage.getItem(K);return r?JSON.parse(r):[]}catch(e){return[]}}
-function save(a){try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}}
-function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
-function render(){var q=$("q").value.trim().toLowerCase(),all=SEED.concat(load()),h="";
-all.filter(function(b){return(b.t+" "+b.a).toLowerCase().indexOf(q)>-1}).forEach(function(b){
-h+='<div class="book"><div class="cov" style="background:'+(b.c||"#16367a")+';color:'+(b.k||"#fff")+'">'+esc(b.t)+'</div><div class="bi">'+esc(b.a)+'<br><span class="tag'+(b.ok?" ok":"")+'">'+(b.ok?"প্রকাশিত":"অনুমোদনের অপেক্ষায়")+'</span></div></div>'});
-$("bg").innerHTML=h||'<p class="msg">কোনো বই পাওয়া যায়নি।</p>'}
-$("q").oninput=render;render();
-document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){
-document.querySelectorAll("nav button").forEach(function(x){x.classList.toggle("on",x===b)});
-document.querySelectorAll("section").forEach(function(s){s.classList.toggle("on",s.id==="s-"+b.dataset.t)})}});
-var v=$("v");
-function play(src){$("vm").className="msg";$("vm").textContent="লোড হচ্ছে…";v.src=src;v.playbackRate=+$("vs").value;v.play().catch(function(){})}
-v.onerror=function(){$("vm").className="msg err";$("vm").textContent="চালানো যায়নি। সরাসরি MP4 বা WebM লিংক দিন, অথবা ফোন থেকে ফাইল বাছুন."};
-v.onplaying=function(){$("vm").className="msg";$("vm").textContent=""};
-$("vp").onclick=function(){var u=$("vu").value.trim();if(!/^https?:\/\//i.test(u)){$("vm").className="msg err";$("vm").textContent="http বা https দিয়ে শুরু হওয়া লিংক দিন।";return}play(u)};
-$("vf").onclick=function(){$("vfi").click()};
-$("vfi").onchange=function(){var f=this.files[0];if(f)play(URL.createObjectURL(f))};
-$("vs").onchange=function(){v.playbackRate=+this.value};
-var ev=$("ev"),stop=null;
-$("ef").onclick=function(){$("efi").click()};
-$("efi").onchange=function(){var f=this.files[0];if(f){ev.src=URL.createObjectURL(f);ev.onloadedmetadata=function(){$("en").value=Math.min(5,Math.round(ev.duration*10)/10)}}};
-$("tx").oninput=function(){$("ov").textContent=this.value};
-$("mk").onclick=function(){$("st").value=Math.round(ev.currentTime*10)/10};
-$("cp").onclick=function(){var s=+$("st").value||0,e=+$("en").value||0;if(!ev.src||e<=s)return;ev.currentTime=s;ev.play().catch(function(){});clearInterval(stop);stop=setInterval(function(){if(ev.currentTime>=e){ev.pause();clearInterval(stop)}},100)};
-$("bs").onclick=function(){var t=$("bt").value.trim(),a=$("ba").value.trim(),m=$("bm");
-if(!t||!a){m.className="msg err";m.textContent="বইয়ের নাম ও লেখকের নাম লিখুন।";return}
-if(!$("bc").checked){m.className="msg err";m.textContent="নিজের লেখা হওয়ার ঘোষণায় টিক দিন।";return}
-var l=load();l.push({t:t,a:a,d:$("bd").value,f:$("bf").value,ok:0});save(l);render();
-["bt","ba","bd","bf"].forEach(function(i){$(i).value=""});$("bc").checked=false;
-m.className="msg";m.textContent="জমা হয়েছে। অনুমোদনের পর প্রকাশিত হবে।"};
-function fl(){v.style.filter="brightness("+$("br").value/100+") contrast("+$("ct").value/100+")"}
-$("br").oninput=fl;$("ct").oninput=fl;
-var lt=0;
-v.addEventListener("pointerup",function(e){var n=Date.now();if(n-lt<300&&v.duration){var r=v.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;if(y<.8){if(x>.66)v.currentTime=Math.min(v.duration,v.currentTime+10);else if(x<.34)v.currentTime=Math.max(0,v.currentTime-10)}}lt=n});
-$("pip").onclick=function(){if(document.pictureInPictureEnabled&&v.readyState>0){v.requestPictureInPicture().catch(function(){})}else{$("vm").className="msg err";$("vm").textContent="আগে ভিডিও চালান। এই ব্রাউজারে ছোট উইন্ডো নাও চলতে পারে."}};
-var dp;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;$("ins").hidden=false});
-$("ins").onclick=function(){if(dp){dp.prompt();dp=null;$("ins").hidden=true}};
-if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("service-worker.js").catch(function(){})})}
-</script></body></html>
+const $=id=>document.getElementById(id);
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2500)}
+
+/* ট্যাব */
+const order=['books','video','edit','pub'];
+let cur=0;
+function go(i){
+  if(i<0||i>=order.length)return;
+  cur=i;
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===order[i]));
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.id==='t-'+order[i]));
+  if(order[i]==='books'||order[i]==='video')render();
+  scrollTo(0,0);
+}
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>go(i));
+
+/* ডানে-বামে টান দিলে ট্যাব বদলাবে */
+let sx=0,sy=0,skip=false;
+document.addEventListener('touchstart',e=>{
+  const t=e.touches[0];sx=t.clientX;sy=t.clientY;
+  skip=!!e.target.closest('video,input,textarea,select,#reader');
+},{passive:true});
+document.addEventListener('touchend',e=>{
+  if(skip||$('reader').classList.contains('on'))return;
+  const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)go(dx<0?cur+1:cur-1);
+},{passive:true});
+
+/* ফোনের ভেতরে সংরক্ষণ (IndexedDB) */
+let db;
+const open=indexedDB.open('zenovia',1);
+open.onupgradeneeded=e=>e.target.result.createObjectStore('books',{keyPath:'id',autoIncrement:true});
+open.onsuccess=e=>{db=e.target.result;render()};
+open.onerror=()=>toast('সংরক্ষণ চালু করা যায়নি');
+const store=m=>db.transaction('books',m).objectStore('books');
+const all=()=>new Promise(r=>{store('readonly').getAll().onsuccess=e=>r(e.target.result)});
+const put=b=>new Promise(r=>{store('readwrite').add(b).onsuccess=()=>r()});
+const del=id=>new Promise(r=>{store('readwrite').delete(id).onsuccess=()=>r()});
+
+async function render(){
+  if(!db)return;
+  const everything=await all(),books=everything.filter(b=>!b.kind);renderVideos(everything.filter(b=>b.kind==='video'));
+  $('list').innerHTML=books.length?'':'<div class="empty">এখনো কোনো বই নেই।<br>উপরের বাটনে চাপ দিয়ে ফাইল আনুন।</div>';
+  books.forEach(b=>{
+    const d=document.createElement('div');d.className='book';
+    d.innerHTML=`<div><b></b><small></small></div><div style="display:flex;gap:6px"><button class="btn sm">পড়ুন</button><button class="btn sm ghost">✕</button></div>`;
+    d.querySelector('b').textContent=b.title;
+    d.querySelector('small').textContent=b.author||'';
+    const [rd,dl]=d.querySelectorAll('button');
+    rd.onclick=()=>read(b);
+    dl.onclick=async()=>{if(confirm('এই বইটি মুছবেন?')){await del(b.id);render()}};
+    $('list').appendChild(d);
+  });
+}
+
+/* ভিডিও তালিকা */
+function renderVideos(vs){
+  $('vList').innerHTML=vs.length?'':'<div class="empty">এখনো কোনো ভিডিও নেই।<br>উপরের বাটনে চেপে সব ভিডিও একসাথে বাছাই করুন। এরপর অ্যাপ খুললেই এখানে এসে যাবে।</div>';
+  vs.forEach(v=>{
+    const d=document.createElement('div');d.className='book';
+    d.innerHTML='<div><b></b><small></small></div><div style="display:flex;gap:6px"><button class="btn sm">▶</button><button class="btn sm ghost">✕</button></div>';
+    d.querySelector('b').textContent=v.title;
+    d.querySelector('small').textContent=(v.file.size/1048576).toFixed(1)+' MB';
+    const [pl,dl]=d.querySelectorAll('button');
+    pl.onclick=()=>{$('player').src=URL.createObjectURL(v.file);$('player').play().catch(()=>{});scrollTo(0,0)};
+    dl.onclick=async()=>{if(confirm('তালিকা থেকে সরাবেন?')){await del(v.id);render()}};
+    $('vList').appendChild(d);
+  });
+}
+
+/* বই পড়া */
+function read(b){
+  $('rTitle').textContent=b.title;
+  if(b.file){
+    const url=URL.createObjectURL(b.file);
+    $('rOpen').href=url;$('rOpen').style.display='';
+    if((b.file.name||'').toLowerCase().endsWith('.txt')){
+      b.file.text().then(t=>{$('rText').textContent=t});
+      $('rText').style.display='block';$('rFrame').style.display='none';
+    }else{
+      $('rFrame').src=url;$('rFrame').style.display='block';$('rText').style.display='none';
+    }
+  }else if(b.link){
+    $('rOpen').href=b.link;$('rOpen').style.display='';
+    $('rFrame').src=b.link;$('rFrame').style.display='block';$('rText').style.display='none';
+  }
+  $('reader').classList.add('on');
+}
+$('rClose').onclick=()=>{$('reader').classList.remove('on');$('rFrame').src='about:blank'};
+
+/* ফাইল থেকে বই আনা */
+$('libFile').onchange=async e=>{
+  for(const f of e.target.files){
+    await put({title:f.name.replace(/\.[^.]+$/,''),author:'',file:f,added:Date.now()});
+  }
+  e.target.value='';render();toast('বই যোগ হয়েছে');
+};
+
+/* প্রকাশ ফর্ম */
+$('pFile').onchange=e=>{const f=e.target.files[0];$('pLabel').textContent=f?'✔ '+f.name:'+ ফোন থেকে PDF ফাইল বাছাই করুন'};
+$('pGo').onclick=async()=>{
+  const title=$('pTitle').value.trim(),file=$('pFile').files[0],link=$('pLink').value.trim();
+  if(!title)return toast('বইয়ের নাম লিখুন');
+  if(!file&&!link)return toast('PDF ফাইল বাছাই করুন বা লিংক দিন');
+  if(!$('pOwn').checked)return toast('অধিকারের ঘরে টিক দিন');
+  await put({title,author:$('pAuthor').value.trim(),desc:$('pDesc').value.trim(),file:file||null,link:link||'',added:Date.now()});
+  ['pTitle','pAuthor','pDesc','pLink'].forEach(i=>$(i).value='');
+  $('pFile').value='';$('pOwn').checked=false;$('pLabel').textContent='+ ফোন থেকে PDF ফাইল বাছাই করুন';
+  toast('বই জমা হয়েছে। বই ট্যাবে দেখুন');
+};
+
+/* ভিডিও */
+$('vFile').onchange=async e=>{
+  for(const f of e.target.files){await put({kind:'video',title:f.name.replace(/\.[^.]+$/,''),file:f,added:Date.now()})}
+  e.target.value='';render();toast('ভিডিও যোগ হয়েছে');
+};
+$('vGo').onclick=()=>{const u=$('vUrl').value.trim();if(!u)return toast('লিংক দিন');$('player').src=u;$('player').play().catch(()=>toast('এই লিংক চালানো যায়নি'))};
+
+/* এডিট: কেটে রেকর্ড */
+const ev=$('eVid');
+$('eFile').onchange=e=>{const f=e.target.files[0];if(f)ev.src=URL.createObjectURL(f)};
+ev.onloadedmetadata=()=>{$('eS').value=0;$('eE').value=ev.duration.toFixed(1)};
+$('eRec').onclick=()=>{
+  if(!ev.src)return toast('আগে ভিডিও বাছাই করুন');
+  const s=parseFloat($('eS').value),en=parseFloat($('eE').value);
+  if(!(en>s))return toast('শেষের সময় শুরুর চেয়ে বেশি হতে হবে');
+  if(!ev.captureStream)return toast('এই ব্রাউজারে এডিট কাজ করবে না, Chrome ব্যবহার করুন');
+  const rec=new MediaRecorder(ev.captureStream()),chunks=[];
+  rec.ondataavailable=e=>chunks.push(e.data);
+  rec.onstop=()=>{
+    ev.pause();
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob(chunks,{type:'video/webm'}));
+    a.download='zenovia-edit.webm';a.click();toast('সংরক্ষণ হয়েছে');
+  };
+  ev.currentTime=s;ev.playbackRate=parseFloat($('eSp').value);
+  ev.onseeked=()=>{ev.onseeked=null;rec.start();ev.play();toast('রেকর্ড হচ্ছে...')};
+  ev.ontimeupdate=()=>{if(ev.currentTime>=en){ev.ontimeupdate=null;if(rec.state==='recording')rec.stop()}};
+};
+
+/* অ্যাপ হিসেবে ইনস্টল (manifest.json থাকলে) */
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script>
+</body>
+</html>
