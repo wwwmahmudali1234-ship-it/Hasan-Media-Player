@@ -284,7 +284,7 @@ main{padding-bottom:calc(124px + env(safe-area-inset-bottom,0px))}
 <body>
 <header><div class="hwrap">
 <div class="logo" aria-hidden="true">অ</div>
-<div><h1>জেনোভিয়া স্টুডিও <span>Zenovia Studio</span></h1><p>Zenovia World · Read · Learn · Grow</p></div>
+<div><h1>জেনোভিয়া স্টুডিও <span>Zenovia Studio</span></h1><p>Zenovia World · Read · Learn · Grow <span id="appVersion" style="display:inline-block;margin-left:4px;padding:0 8px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-weight:700;font-size:11px;vertical-align:1px">সংস্করণ ১১</span></p></div>
 <div class="hsp"></div>
 <button class="iconbtn" id="themeBtn" aria-label="থিম বদলান (ডার্ক/লাইট)"></button>
 </div></header>
@@ -583,7 +583,24 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 function safeCover(u){u=String(u||"").trim();return /^(https?:\/\/|data:image\/)/i.test(u)?u:""}
 let toastH;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastH);toastH=setTimeout(()=>t.classList.remove("show"),2600)}
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("service-worker.js").catch(()=>{}));
+/* আপডেট ব্যবস্থা: নতুন সংস্করণ এলে নিজে থেকে ধরা পড়বে ও পেজ একবার রিলোড হবে,
+   যাতে পুরনো ক্যাশে আটকে না থাকে (সংস্করণ নম্বর হেডারে দেখা যায়) */
+if("serviceWorker" in navigator){
+ const hadController=!!navigator.serviceWorker.controller; let swReloading=false;
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{
+  if(!hadController||swReloading)return;
+  try{if(sessionStorage.getItem("autoin_sw_reloaded"))return;
+      sessionStorage.setItem("autoin_sw_reloaded","1")}catch(e){}
+  swReloading=true;location.reload()});
+ addEventListener("load",()=>{
+  navigator.serviceWorker.register("service-worker.js",{updateViaCache:"none"})
+   .then(reg=>{
+    const check=()=>{reg.update().catch(()=>{})};
+    check(); setInterval(check,60*60*1000);
+    document.addEventListener("visibilitychange",()=>{
+     if(document.visibilityState==="visible")check()});
+   }).catch(()=>{})});
+}
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){if(k!=="zen_books")toast("সেভ করা যায়নি — ফোনের জায়গা শেষ হতে পারে");return false}}};
 
 /* থিম */
