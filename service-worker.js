@@ -1,4 +1,4 @@
-var C = "autoin-v8";
+var C = "autoin-v9";
 var A = ["./", "index.html", "manifest.json", "logo.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", function (e) {
   e.waitUntil(
