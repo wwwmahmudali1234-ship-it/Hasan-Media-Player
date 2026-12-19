@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#071a1c">
 <meta name="description" content="অটোইন (AutoIn) — Zenovia World বই লাইব্রেরি, ভিডিও প্লেয়ার, এডিটর ও বই প্রকাশ। Read · Learn · Grow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="অটোইন · AutoIn — Zenovia World">
+<meta property="og:description" content="বাংলা বই পড়ুন, ভিডিও দেখুন ও এডিট করুন, নিজের বই প্রকাশ করুন — সব এক অ্যাপে, সম্পূর্ণ ফ্রি। Read · Learn · Grow">
+<meta property="og:image" content="logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="অটোইন · AutoIn — Zenovia World">
+<meta name="twitter:description" content="বাংলা বই, ভিডিও আর প্রকাশনা — সব এক অ্যাপে, সম্পূর্ণ ফ্রি।">
 <title>অটোইন · AutoIn — Zenovia World</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -148,6 +155,109 @@ iframe,video.inline{width:100%;border-radius:var(--radius);background:#000;max-h
 .headcard{display:flex;gap:8px;align-items:center;margin:8px 0}
 .headcard input{margin:0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important;scroll-behavior:auto!important}}
+/* CapCut-স্টাইল এডিটর — প্রফেশনাল ডার্ক স্টুডিও */
+#edit{background:linear-gradient(180deg,#101114,#0a0a0c 220px);color:#f4f4f5;border:1px solid #26262b;border-radius:24px;padding:14px 12px 18px;box-shadow:var(--shadow)}
+#edit h2{color:#fff}#edit .note{color:#a1a1aa}#edit label{color:#c9c9cf}
+#edit .btn.alt{background:#1c1c20;color:#f4f4f5;border-color:#33333a}
+#edit input[type=text]{background:#1c1c20;border-color:#33333a;color:#fff}
+.edtop{display:flex;align-items:center;gap:7px;margin:2px 0 10px}
+.edtop input{flex:1;min-width:60px;margin:0;padding:9px 12px;border-radius:11px;font-weight:700;font-size:14.5px}
+.edicon{flex:none;width:40px;height:40px;border-radius:12px;border:1px solid #33333a;background:#1c1c20;color:#fff;display:grid;place-items:center;transition:transform .15s,opacity .15s}
+.edicon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.edicon:active{transform:scale(.9)}.edicon:disabled{opacity:.32}
+#edExpTop{flex:none;background:linear-gradient(135deg,#2dd4bf,#0e7c74);color:#fff;border:0;border-radius:12px;padding:11px 16px;font-weight:800;font-size:14.5px;box-shadow:0 8px 22px rgba(20,184,166,.35);transition:transform .15s}
+#edExpTop:active{transform:scale(.94)}
+.edstage{position:relative;display:grid;place-items:center;border-radius:18px;overflow:hidden;min-height:200px;border:1px solid #26262b;
+background:radial-gradient(70% 90% at 50% 30%,#232329,#0a0a0c 75%)}
+.edstage::before{content:"";position:absolute;inset:0;opacity:.5;background:
+repeating-conic-gradient(#17171b 0% 25%,#101013 0% 50%) 0 0/26px 26px}
+#ec{position:relative;width:auto;max-width:100%;max-height:46vh;border-radius:6px;box-shadow:0 18px 44px rgba(0,0,0,.65)}
+.edguides{position:absolute;inset:10px;border:1.5px dashed rgba(255,255,255,.55);border-radius:8px;pointer-events:none;display:none;z-index:3}
+.edguides.on{display:block}
+.edguides::before,.edguides::after{content:"";position:absolute;background:rgba(255,255,255,.28)}
+.edguides::before{left:33.33%;top:0;bottom:0;width:1px;box-shadow:calc(33.33vw) 0 0 rgba(255,255,255,.0)}
+.edguides::after{top:33.33%;left:0;right:0;height:1px}
+.edbig{position:absolute;z-index:4;width:66px;height:66px;border-radius:50%;border:0;background:rgba(10,10,12,.58);color:#fff;display:grid;place-items:center;backdrop-filter:blur(6px);transition:opacity .25s,transform .2s}
+.edbig svg{width:30px;height:30px;fill:#fff}
+.edbig.hide{opacity:0;pointer-events:none;transform:scale(1.18)}
+.edempty{margin-top:12px;border:1.5px dashed #3a3a42;border-radius:20px;padding:26px 16px;text-align:center;background:#131317}
+.edempty .plus{width:58px;height:58px;margin:0 auto 10px;border-radius:50%;background:linear-gradient(135deg,#2dd4bf,#0e7c74);color:#fff;font-size:34px;font-weight:300;display:grid;place-items:center;box-shadow:0 12px 28px rgba(20,184,166,.4)}
+.edtlwrap{overflow-x:auto;overflow-y:hidden;margin-top:10px;border-radius:16px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;background:#131317;border:1px solid #26262b}
+.edtl{position:relative;height:136px;min-width:100%;background:#131317;touch-action:none;cursor:pointer}
+.edruler{position:absolute;left:0;right:0;top:0;height:19px;background:#0d0d10;border-bottom:1px solid #26262b;pointer-events:none}
+.edruler i{position:absolute;bottom:0;width:1px;height:6px;background:#52525b}
+.edruler i.big{height:10px;background:#8b8b94}
+.edruler b{position:absolute;top:2px;transform:translateX(3px);font-size:9.5px;font-weight:600;color:#a1a1aa;font-family:Inter,sans-serif}
+.edstrip{position:absolute;left:0;right:0;top:21px;height:56px;display:flex;border-radius:8px;overflow:hidden}
+.edstrip img{flex:1;min-width:0;height:100%;object-fit:cover;opacity:.9;pointer-events:none}
+.edsegs{position:absolute;left:0;right:0;top:21px;height:56px;pointer-events:none}
+.edseg{position:absolute;top:0;bottom:0;border:2px solid rgba(242,201,107,.75);border-radius:10px;background:rgba(242,201,107,.10);box-sizing:border-box;transition:border-color .15s}
+.edseg.cur{border-color:#fff;background:rgba(255,255,255,.10)}
+.edseg.sel{border:3px solid #fff;box-shadow:0 0 0 2px rgba(255,255,255,.25),inset 0 0 0 1px rgba(0,0,0,.4);background:rgba(255,255,255,.14)}
+.edaudio{position:absolute;left:0;right:0;top:81px;height:25px;border-radius:7px;background:#12312c;border:1px solid #1d4a43;display:flex;align-items:center;gap:1.5px;padding:0 6px;overflow:hidden;pointer-events:none}
+.edaudio i{flex:1;min-width:1px;background:#2dd4bf;border-radius:2px}
+.edaudio span{font-size:11px;color:#7dd3c8;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.edtexttrack{position:absolute;left:0;right:0;top:110px;height:21px;pointer-events:none}
+.edtextchip{position:absolute;top:0;bottom:0;left:0;right:0;border-radius:7px;background:linear-gradient(90deg,#7c3aed,#a855f7);color:#fff;font-size:11.5px;font-weight:700;display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.edplay{position:absolute;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.9);pointer-events:none;transform:translateX(-1px);z-index:5}
+.edplay::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:15px;height:19px;background:#fff;border-radius:0 0 8px 8px;clip-path:polygon(0 0,100% 0,100% 55%,50% 100%,0 55%)}
+.edbubble{position:absolute;top:-2px;transform:translate(-50%,-100%);background:#fff;color:#111;font-size:11.5px;font-weight:800;font-family:Inter,sans-serif;padding:3px 8px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .15s;z-index:6;white-space:nowrap}
+.edbubble.show{opacity:1}
+.edhandle{position:absolute;top:21px;height:56px;width:20px;background:linear-gradient(180deg,#fff,#d4d4d8);cursor:ew-resize;touch-action:none;z-index:4;display:grid;place-items:center;color:#111;font-weight:800;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.5)}
+#edH0{border-radius:10px 3px 3px 10px}#edH1{border-radius:3px 10px 10px 3px}
+.edhandle.sel-h{background:linear-gradient(180deg,var(--gold2),var(--gold));width:16px;z-index:4}
+#edSelH0{border-radius:8px 3px 3px 8px}#edSelH1{border-radius:3px 8px 8px 3px}
+.edzoom{display:flex;align-items:center;gap:7px}
+.edzoom button{width:34px;height:34px;border-radius:10px;border:1px solid #33333a;background:#1c1c20;color:#fff;font-size:17px;font-weight:800}
+.edzoom button:active{transform:scale(.9)}
+.edbar{display:flex;gap:4px;overflow-x:auto;padding:12px 2px 8px;scrollbar-width:none;background:#0d0d10;border-top:1px solid #26262b;margin:10px -12px -4px;padding-left:10px;padding-right:10px}
+.edbar::-webkit-scrollbar{display:none}
+.edtool{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;color:#d4d4d8;border-radius:14px;padding:8px 10px;font-weight:600;font-size:12px;min-width:60px;transition:transform .13s,color .15s}
+.edtool svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.edtool:active{transform:scale(.88)}
+.edtool.on{color:#2dd4bf}
+.edpanel{margin-top:10px;background:#17171b;border:1px solid #26262b;border-radius:22px 22px 16px 16px;padding:22px 16px 16px;position:relative;box-shadow:0 -12px 34px rgba(0,0,0,.45)}
+.edpanel::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:44px;height:5px;border-radius:99px;background:#3f3f46}
+.edpanel.sheet-in{animation:sheetUp .32s cubic-bezier(.3,1.2,.4,1) both}
+@keyframes sheetUp{from{transform:translateY(26px);opacity:.4}to{transform:none;opacity:1}}
+#edit .chip{background:#1c1c20;border-color:#33333a;color:#e4e4e7}
+#edit .chip.on{background:linear-gradient(135deg,#2dd4bf,#0e7c74);color:#fff;border-color:transparent}
+#edit .glass{background:#17171b}
+.edexp-sheet{margin-top:12px;background:#17171b;border:1px solid #2c2c33;border-radius:22px;padding:22px 16px 16px;position:relative;box-shadow:0 -14px 38px rgba(0,0,0,.5)}
+.edexp-sheet::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:44px;height:5px;border-radius:99px;background:#3f3f46}
+.edring{display:flex;align-items:center;gap:14px;margin-top:10px}
+.edring svg{width:64px;height:64px;transform:rotate(-90deg)}
+.edring circle{fill:none;stroke-width:7}
+.edring .bgc{stroke:#2c2c33}.edring .fgc{stroke:#2dd4bf;stroke-linecap:round;transition:stroke-dashoffset .2s}
+/* গোছানো ডিজাইন + ব্যাক বাটন (সব জায়গায় একই রকম) */
+.backbtn{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(10,14,16,.55);color:#fff;display:grid;place-items:center;backdrop-filter:blur(8px);transition:transform .15s}
+.backbtn:active{transform:scale(.9)}
+.backbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ptop{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 22px;background:linear-gradient(180deg,rgba(0,0,0,.72),transparent);color:#fff}
+.ptop b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+#player{position:fixed}
+.pbar{gap:8px;align-items:center}
+.pbar button{min-height:42px;border-radius:12px}
+.pbar #pSeek{order:5;flex:1 1 100%;height:30px}
+.pbar #pTime{font-family:Inter,sans-serif;font-size:13px;min-width:82px;text-align:center}
+.rbar{gap:7px;padding:calc(9px + env(safe-area-inset-top,0px)) 10px 9px;align-items:center}
+.rbar button,.rbar select{min-height:40px;border-radius:11px}
+.rbar .backbtn{width:40px;height:40px}
+#edit.no-project .edtlwrap,#edit.no-project .edbar,#edit.no-project .edpanel,
+#edit.no-project #exp,#edit.no-project #expNote,#edit.no-project #edControls,
+#edit.no-project .edzoomrow,#edit.no-project .edhintline{display:none}
+#edit .row{gap:8px}
+#edControls{align-items:center}
+#edControls .btn{min-height:40px}
+main{padding-bottom:calc(124px + env(safe-area-inset-bottom,0px))}
+@media(max-width:430px){
+ .edtop{flex-wrap:wrap}.edtop input{order:5;flex:1 1 100%}
+ #edExpTop{margin-left:auto}
+ .rbar .rtitle{flex:1 1 110px;text-align:left}
+ .pbar button{padding:9px 10px;font-size:13.5px}
+ #edit{padding:12px 10px 16px;border-radius:20px}
+ .edbar{margin-left:-10px;margin-right:-10px}
+}
 </style>
 </head>
 <body>
@@ -220,36 +330,124 @@ iframe,video.inline{width:100%;border-radius:var(--radius);background:#000;max-h
 </section>
 
 <!-- এডিটর -->
-<section id="edit" aria-label="এডিটর">
-<h2 style="margin-top:4px">ভিডিও এডিটর</h2>
-<canvas id="ec" width="640" height="360"></canvas>
-<p class="empty" id="eHint">“ভিডিও” ট্যাবে ভিডিও বেছে নিয়ে এডিট বাটন চাপুন, অথবা এখান থেকে বেছে নিন।</p>
-<div class="row"><label class="btn alt small">ভিডিও বেছে নিন<input id="editIn" type="file" accept="video/*" hidden></label>
-<button class="btn" id="pl">চালান</button>
-<input type="range" id="tl" min="0" max="1" step="0.05" value="0" style="flex:1;min-width:120px" aria-label="সময়"></div>
-<h3>ফিল্টার</h3><div class="chips" id="fl"></div>
-<div class="glass panel">
-<label>কাটুন — শুরু <b id="sv">0</b>s</label><input type="range" id="st" min="0" max="1" value="0" step="0.1">
-<label>কাটুন — শেষ <b id="enV">0</b>s</label><input type="range" id="en" min="0" max="1" value="1" step="0.1">
-<label>গতি <b id="spV">1</b>x</label><input type="range" id="sp" min="0.25" max="2" value="1" step="0.25">
-<div class="row"><label style="margin:0"><input type="checkbox" id="mu"> শব্দ বন্ধ</label>
-<button class="btn alt small" id="rotBtn">ঘোরান (Rotate)</button>
-<button class="btn alt small" id="shotBtn">স্ক্রিনশট PNG</button></div>
-<p class="note">ঘোরানো (rotate) প্রিভিউ ও স্ক্রিনশটে দেখা যাবে; এক্সপোর্ট করা ভিডিওতে ঘোরানো প্রয়োগ হয় না।</p>
-<label>স্ক্রিনশটের আকার (aspect ratio)</label>
-<div class="chips" id="arChips"></div>
+<section id="edit" class="no-project" aria-label="এডিটর">
+<div class="edtop">
+<button class="edicon" id="edBack" aria-label="ফিরে যান"><svg viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></svg></button>
+<input type="text" id="edProj" value="আমার প্রজেক্ট" aria-label="প্রজেক্টের নাম" maxlength="40">
+<button class="edicon" id="edUndo2" aria-label="ফিরিয়ে আনুন (Undo)"><svg viewBox="0 0 24 24"><path d="M8 5 4 9l4 4"/><path d="M4 9h9a7 7 0 0 1 0 14h-3"/></svg></button>
+<button class="edicon" id="edRedo" aria-label="আবার করুন (Redo)"><svg viewBox="0 0 24 24"><path d="m16 5 4 4-4 4"/><path d="M20 9h-9a7 7 0 0 0 0 14h3"/></svg></button>
+<button class="edicon" id="edGuidesBtn" aria-label="সেফ-এরিয়া গাইড" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="4 3"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></button>
+<button id="edExpTop">রপ্তানি</button>
 </div>
-<details class="glass panel"><summary>আরও সেটিংস (উজ্জ্বলতা, লেখা…)</summary>
+<div class="edstage" id="edStage"><canvas id="ec" width="640" height="360"></canvas>
+<div class="edguides" id="edGuides"></div>
+<button class="edbig" id="edBigPlay" aria-label="চালান বা থামান"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></button></div>
+<div class="edempty" id="edEmpty">
+<div class="plus">+</div>
+<b style="font-size:17px">নতুন প্রজেক্ট</b>
+<p class="note" style="margin:4px 0 12px">ভিডিও বেছে নিয়ে CapCut-এর মতো এডিট শুরু করুন — কাটা, গতি, ফিল্টার, লেখা, গান সব এক জায়গায়।</p>
+<label class="btn gold">ভিডিও বেছে নিন<input id="editIn2" type="file" accept="video/*" hidden></label>
+<p class="note" id="edRecent" style="margin-top:12px"></p>
+</div>
+<p class="empty" id="eHint" hidden>“ভিডিও” ট্যাবে ভিডিও বেছে নিয়ে এডিট বাটন চাপুন, অথবা এখান থেকে বেছে নিন।</p>
+<div class="row" id="edControls">
+<label class="btn alt small">ভিডিও বেছে নিন<input id="editIn" type="file" accept="video/*" hidden></label>
+<button class="btn small" id="pl">চালান</button>
+<span class="note" id="edTime" style="margin:0">0:00 / 0:00</span>
+<span style="flex:1"></span>
+<button class="btn alt small" id="edUndo">↩ ফিরিয়ে আনুন</button>
+<button class="btn alt small" id="edReset">রিসেট</button>
+<button class="btn alt small" id="edOrig" aria-pressed="false">আসলটা দেখুন</button>
+</div>
+<div class="edtlwrap" id="edTlWrap"><div class="edtl" id="edTl" aria-label="টাইমলাইন — টেনে সময় বেছে নিন">
+<div class="edruler" id="edRuler"></div>
+<div class="edstrip" id="edStrip"></div>
+<div class="edsegs" id="edSegs"></div>
+<div class="edaudio" id="edAudioTrack"><span>অডিও ট্র্যাক — গান যোগ করলে এখানে দেখা যাবে</span></div>
+<div class="edtexttrack" id="edTextTrack"></div>
+<div class="edhandle sel-h" id="edSelH0" aria-label="নির্বাচিত অংশের শুরু" hidden></div>
+<div class="edhandle sel-h" id="edSelH1" aria-label="নির্বাচিত অংশের শেষ" hidden></div>
+<div class="edhandle" id="edH0" aria-label="শুরুর কাটা"></div>
+<div class="edhandle" id="edH1" aria-label="শেষের কাটা"></div>
+<div class="edplay" id="edPlay"></div>
+<div class="edbubble" id="edBubble">0:00</div>
+</div></div>
+<div class="row edzoomrow" style="justify-content:space-between;margin:4px 0 0"><span class="note" id="edSel" style="margin:0">কাটা অংশ: —</span>
+<span class="edzoom"><button id="edZoomOut" aria-label="টাইমলাইন ছোট করুন">−</button><span class="note" id="edZoomLbl" style="margin:0">100%</span><button id="edZoomIn" aria-label="টাইমলাইন বড় করুন">+</button></span></div>
+<p class="note edhintline" style="margin:2px 0">টাইমলাইনে টানুন = সময় · সাদা হাতল = কাটা · সোনালি হাতল = নির্বাচিত অংশ · অংশে ট্যাপ = নির্বাচন</p>
+<div class="edbar" id="edBar" role="toolbar" aria-label="এডিটর টুলবার"></div>
+
+<div class="glass panel edpanel" id="pan-cut">
+<h3 style="margin-top:0">কাটা</h3>
+<div class="row">
+<button class="btn small" id="edSplit">✂ প্লেহেডে ভাগ করুন</button>
+<button class="btn alt small" id="edDelSeg">এই অংশ মুছুন</button>
+<button class="btn alt small" id="edFull">পুরোটা ফিরিয়ে আনুন</button>
+</div>
+<div class="chips" id="edSegList"></div>
+<label>শুরু <b id="sv">0</b>s</label><input type="range" id="st" min="0" max="1" value="0" step="0.1">
+<label>শেষ <b id="enV">0</b>s</label><input type="range" id="en" min="0" max="1" value="1" step="0.1">
+<p class="note">ভাগ করে অপ্রয়োজনীয় অংশ মুছে ফেললে সেভ করার সময় শুধু রাখা অংশগুলোই একটানা জোড়া লেগে যাবে।</p>
+</div>
+
+<div class="glass panel edpanel" id="pan-speed" hidden>
+<h3 style="margin-top:0">গতি</h3>
+<div class="chips" id="spChips"></div>
+<label>গতি <b id="spV">1</b>x</label><input type="range" id="sp" min="0.25" max="2" value="1" step="0.05">
+<p class="note">স্লো-মোশনের জন্য 0.5x বা 0.25x বেছে নিন। গতি সেভ করা ভিডিওতেও থাকবে (শব্দের পিচ বদলাতে পারে)।</p>
+</div>
+
+<div class="glass panel edpanel" id="pan-filter" hidden>
+<h3 style="margin-top:0">ফিল্টার</h3>
+<div class="chips" id="fl"></div>
 <label>উজ্জ্বলতা</label><input type="range" id="br" min="50" max="150" value="100">
 <label>কনট্রাস্ট</label><input type="range" id="co" min="50" max="150" value="100">
 <label>রঙের গাঢ়তা</label><input type="range" id="sa" min="0" max="200" value="100">
-<label>ভিডিওর উপর লেখা</label><input type="text" id="tx" placeholder="যেমন: আমার প্রথম ভিডিও">
+</div>
+
+<div class="glass panel edpanel" id="pan-text" hidden>
+<h3 style="margin-top:0">লেখা</h3>
+<input type="text" id="tx" placeholder="ভিডিওর উপর লেখা, যেমন: আমার প্রথম ভিডিও">
 <div class="chips" id="tp"></div>
 <label>লেখার আকার</label><input type="range" id="ts" min="20" max="90" value="40">
-<label>লেখার রং <input type="color" id="tc" value="#ffffff"></label>
-</details>
-<button class="btn gold" id="exp" style="width:100%">এডিট করা ভিডিও সেভ করুন (WebM)</button>
-<p class="note">এক্সপোর্ট হয় রিয়েল-টাইমে — যতটুকু অংশ কেটেছেন, সেভ হতে প্রায় ততটুকুই সময় লাগবে। ফাইলটি WebM ফরম্যাটে হবে।</p>
+<div class="row"><label style="margin:0">লেখার রং <input type="color" id="tc" value="#ffffff"></label>
+<label style="margin:0"><input type="checkbox" id="tbg"> পেছনে গাঢ় বাক্স</label></div>
+</div>
+
+<div class="glass panel edpanel" id="pan-audio" hidden>
+<h3 style="margin-top:0">অডিও</h3>
+<label>ভিডিওর শব্দ <b id="volV">100</b>%</label><input type="range" id="vol" min="0" max="100" value="100">
+<div class="row"><label style="margin:0"><input type="checkbox" id="mu"> ভিডিওর শব্দ বন্ধ</label></div>
+<label class="btn alt small">পেছনের গান যোগ করুন<input id="musIn" type="file" accept="audio/*" hidden></label>
+<span class="note" id="musName">কোনো গান যোগ হয়নি</span>
+<label>গানের শব্দ <b id="musVolV">60</b>%</label><input type="range" id="musVol" min="0" max="100" value="60">
+<div class="row"><button class="btn alt small" id="musDel" hidden>গান সরিয়ে ফেলুন</button></div>
+<p class="note">গান যোগ করলে সেভ করার সময় ভিডিওর শব্দের সঙ্গে মিশে যাবে। গান ছোট হলে আবার শুরু থেকে বাজবে (loop)।</p>
+</div>
+
+<div class="glass panel edpanel" id="pan-ratio" hidden>
+<h3 style="margin-top:0">অনুপাত (আকার)</h3>
+<div class="chips" id="arChips"></div>
+<p class="note">9:16 = Reels/TikTok/Shorts · 16:9 = YouTube · 1:1 = বর্গাকার পোস্ট · 4:5 = Facebook/Instagram পোস্ট। ছবি মাঝখান থেকে কেটে (crop) বসবে, প্রিভিউ ও সেভ দুটোতেই।</p>
+</div>
+
+<div class="edexp-sheet" id="edExpSheet" hidden>
+<h3 style="margin-top:2px">রপ্তানি (Export)</h3>
+<label>মান (Resolution)</label>
+<div class="chips" id="resChips"></div>
+<p class="note" id="expInfo"></p>
+<div class="edring" id="expRingWrap" hidden>
+<svg viewBox="0 0 64 64"><circle class="bgc" cx="32" cy="32" r="26"/><circle class="fgc" id="expRing" cx="32" cy="32" r="26" stroke-dasharray="163.4" stroke-dashoffset="163.4"/></svg>
+<div><b id="expPct">0%</b><p class="note" style="margin:2px 0">সেভ হচ্ছে — অ্যাপ বন্ধ করবেন না।</p>
+<button class="btn danger small" id="expCancel">বাতিল করুন</button></div>
+</div>
+<div class="row" id="expSheetBtns">
+<button class="btn gold" id="expStart" style="flex:1">সেভ শুরু করুন</button>
+<button class="btn alt" id="expClose">বন্ধ করুন</button>
+</div>
+</div>
+<button class="btn gold" id="exp" style="width:100%;margin-top:14px">এডিট করা ভিডিও সেভ করুন</button>
+<p class="note" id="expNote">এক্সপোর্ট হয় রিয়েল-টাইমে — রাখা অংশ যতটুকু, সেভ হতে প্রায় ততটুকুই সময় লাগবে (গতি অনুযায়ী কম-বেশি)। ফিল্টার, লেখা, ঘোরানো, অনুপাত ও গান — সবই সেভ করা ভিডিওতে থাকবে।</p>
 <div class="progress" id="expBarWrap" hidden><i id="expBar" style="width:0%"></i></div>
 <p class="note" id="prog" role="status"></p>
 </section>
@@ -303,7 +501,7 @@ iframe,video.inline{width:100%;border-radius:var(--radius);background:#000;max-h
 <!-- রিডার -->
 <div id="reader" data-rtheme="dark" role="dialog" aria-label="বই পড়ুন">
 <div class="rbar">
-<button id="rx" aria-label="বন্ধ করুন">✕</button>
+<button id="rx" class="backbtn" aria-label="ফিরে যান"><svg viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></svg></button>
 <button id="r1" aria-label="ছোট করুন">−</button>
 <span class="rtitle" id="rinfo"></span>
 <button id="r2" aria-label="বড় করুন">＋</button>
@@ -321,10 +519,11 @@ iframe,video.inline{width:100%;border-radius:var(--radius);background:#000;max-h
 
 <!-- ভিডিও প্লেয়ার -->
 <div id="player" role="dialog" aria-label="ভিডিও প্লেয়ার">
+<div class="ptop"><button id="pBack" class="backbtn" aria-label="ফিরে যান"><svg viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></svg></button><b id="pTitle">ভিডিও</b></div>
 <div id="hud" role="status"></div>
 <video id="pv" playsinline></video>
 <div class="pbar">
-<button id="pClose" aria-label="বন্ধ করুন">✕</button>
+<button id="pClose" aria-label="বন্ধ করুন">বন্ধ</button>
 <button id="pPlay" aria-label="চালান বা থামান">চালান</button>
 <span id="pTime">0:00 / 0:00</span>
 <input type="range" id="pSeek" min="0" max="100" step="0.1" value="0" aria-label="সময়">
@@ -345,7 +544,7 @@ function safeCover(u){u=String(u||"").trim();return /^(https?:\/\/|data:image\/)
 let toastH;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastH);toastH=setTimeout(()=>t.classList.remove("show"),2600)}
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("service-worker.js").catch(()=>{}));
-const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast("সেভ করা যায়নি — ফোনের জায়গা শেষ হতে পারে")}}};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){if(k!=="zen_books")toast("সেভ করা যায়নি — ফোনের জায়গা শেষ হতে পারে");return false}}};
 
 /* থিম */
 const SUN='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
@@ -366,10 +565,41 @@ const nav=$("tabs");
 TABS.forEach(([id,label,path])=>{const b=document.createElement("button");b.className="navbtn";b.dataset.t=id;b.setAttribute("aria-label",label);
 b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+path+"</svg>"+esc(label);b.onclick=()=>go(id);nav.appendChild(b)});
 let curTab="home";
+/* ব্যাক বাটন: স্তরভিত্তিক ইতিহাস — একবার Back = সবচেয়ে উপরের স্তর বন্ধ */
+let layerStack=[],suppressPop=0,fsByPop=false;
+try{history.replaceState({autoin:"root"},"")}catch(e){}
+function pushLayer(name,close){
+if(layerStack.length&&layerStack[layerStack.length-1].name===name)return;
+layerStack.push({name,close});
+try{history.pushState({autoin:name},"")}catch(e){}}
+function requestClose(name){
+const top=layerStack[layerStack.length-1];
+if(top&&top.name===name){history.back();return true}
+const i=layerStack.map(l=>l.name).lastIndexOf(name);
+if(i>=0){const l=layerStack.splice(i,1)[0];l.close();
+suppressPop++;try{history.back()}catch(e){suppressPop--}return true}
+return false}
+addEventListener("popstate",()=>{
+if(suppressPop>0){suppressPop--;return}
+const l=layerStack.pop();if(l)l.close()});
+document.addEventListener("fullscreenchange",()=>{
+if(document.fullscreenElement){
+pushLayer("fullscreen",()=>{fsByPop=true;
+if(document.exitFullscreen)document.exitFullscreen().catch(()=>{})})}
+else if(fsByPop){fsByPop=false}
+else{const top=layerStack[layerStack.length-1];
+if(top&&top.name==="fullscreen"){layerStack.pop();
+suppressPop++;try{history.back()}catch(e){suppressPop--}}}});
 function movePill(){const b=nav.querySelector(".navbtn.on"),p=$("navPill");if(b){p.style.left=b.offsetLeft+"px";p.style.width=b.offsetWidth+"px"}}
-function go(t){curTab=t;$$("main section").forEach(s=>s.classList.toggle("on",s.id===t));
+function showTab(t){curTab=t;$$("main section").forEach(s=>s.classList.toggle("on",s.id===t));
 $$(".navbtn").forEach(b=>b.classList.toggle("on",b.dataset.t===t));scrollTo(0,0);requestAnimationFrame(movePill);
 if(t==="home")drawHome();if(t==="books")drawBooks();if(t==="pub")drawMyBooks()}
+function go(t){
+if(t===curTab)return;
+if(t==="home"&&layerStack.length&&layerStack[layerStack.length-1].name==="tab"){
+history.back();return}
+showTab(t);
+if(t!=="home")pushLayer("tab",()=>showTab("home"))}
 addEventListener("resize",movePill);
 $$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
 /* সোয়াইপে ট্যাব বদল */
@@ -378,7 +608,7 @@ document.addEventListener("touchstart",e=>{const t=e.touches[0];swX=t.clientX;sw
 document.addEventListener("touchend",e=>{if($("reader").classList.contains("on")||$("player").classList.contains("on"))return;
 const t=e.changedTouches[0],dx=t.clientX-swX,dy=t.clientY-swY;
 if(Date.now()-swT>600||Math.abs(dx)<80||Math.abs(dx)<Math.abs(dy)*1.8)return;
-if(e.target.closest("input,textarea,select,.chips,nav,video,canvas"))return;
+if(e.target.closest("input,textarea,select,.chips,nav,video,canvas,.edtl,.edbar"))return;
 const i=TABS.findIndex(x=>x[0]===curTab),n=dx<0?i+1:i-1;
 if(n>=0&&n<TABS.length)go(TABS[n][0])},{passive:true});
 
@@ -394,16 +624,16 @@ const SOC=[["Facebook","https://www.facebook.com","linear-gradient(140deg,#2b8cf
 $("soc").innerHTML=SOC.map(s=>'<a class="tile" href="'+s[1]+'" target="_blank" rel="noopener" aria-label="'+esc(s[0])+'"><span class="ticon" style="background:'+s[2]+'">'+esc(s[3])+"</span>"+esc(s[0])+"</a>").join("");
 
 /* ডেটা: localStorage (zen_*) + পুরোনো IndexedDB */
-const SEED_BOOKS=[
-{id:"seed-1",seed:true,title:"না বলা কথার দেয়াল",author:"মাহমুদ হাসান",genre:"দিনলিপি",year:2026,rating:5,cover:"",desc:"না বলা কথা জমতে জমতে দুজন মানুষের মাঝে গড়ে ওঠা অদৃশ্য দেয়ালের গল্প।",date:1765000000000,
-text:"# প্রথম অধ্যায়\nকিছু কথা মুখে বলা হয় না, তবু সেগুলোই সবচেয়ে ভারী হয়ে বুকের ভেতর জমে থাকে। প্রতিদিনের ছোট ছোট অভিমান, ভুল বোঝাবুঝি আর চাপা কষ্ট মিলে ধীরে ধীরে দুজন মানুষের মাঝখানে একটা দেয়াল তুলে দেয় — যে দেয়াল চোখে দেখা যায় না, কিন্তু অনুভব করা যায় প্রতিটি নীরবতায়।\n\nএই বই সেই না বলা কথাগুলোরই দিনলিপি। যেখানে ভালোবাসা আছে, অপেক্ষা আছে, আর আছে ফিরে আসার এক অদম্য আশা।\n\n# দ্বিতীয় অধ্যায়\nরাত তিনটের নীরবতায় মানুষ নিজের কাছেই সবচেয়ে বেশি সত্যি হয়ে ওঠে। তখন প্রার্থনায় মিশে থাকে প্রিয় মুখের নাম, আর ভয়ে কাঁপে হারানোর আশঙ্কা।"},
-{id:"seed-2",seed:true,title:"নিস্তব্ধ রাতের ডায়েরি",author:"মাহমুদ হাসান",genre:"উপন্যাস",year:2026,rating:4.5,cover:"",desc:"চিঠি আর ডায়েরির পাতায় লেখা এক আত্মজৈবনিক উপন্যাস।",date:1765100000000,
-text:"# না বলা কথার দেয়াল\nপ্রিয়, আজ আবার রাত গভীর হলো, আর আমি কলম হাতে বসলাম তোমাকে লিখতে — যে চিঠি হয়তো কোনোদিন পাঠানো হবে না। তবু লিখি, কারণ না লিখলে কথাগুলো বুকের ভেতর দেয়াল হয়ে দাঁড়িয়ে যায়।"},
-{id:"seed-3",seed:true,title:"আমাদের জীবনের কথা",author:"হাসান মাহমুদ",genre:"জীবনী",year:2026,rating:5,cover:"",desc:"জীবনের ছোট ছোট মুহূর্ত, সংগ্রাম আর ভালোবাসার কথা।",date:1765200000000,
-text:"# শুরু\nজীবন মানে শুধু বেঁচে থাকা নয়, জীবন মানে প্রতিটি দিনের গল্প বয়ে নিয়ে চলা। এই বইয়ে সেই গল্পগুলোই সাজানো হয়েছে যত্নে, যাতে আগামী প্রজন্ম জানতে পারে আমরা কেমন ছিলাম, কী স্বপ্ন দেখতাম।"}];
+const SEED_VERSION="2026-12-17-clean-v1";
+const SEED_BOOKS=[{"id": "seed-1", "seed": true, "title": "না বলা কথার দেয়াল", "author": "মাহমুদ হাসান", "genre": "দিনলিপি", "year": 2026, "rating": 5, "cover": "", "desc": "না বলা কথা জমতে জমতে দুজন মানুষের মাঝে গড়ে ওঠা অদৃশ্য দেয়ালের গল্প। শীঘ্রই আসছে — সংশোধন শেষ হলেই পুরো বইটি অ্যাপে পড়া যাবে।", "date": 1765000000000, "text": "# শীঘ্রই আসছে\n\nএই বইটির পূর্ণ লেখা এখনো সংশোধনের কাজ চলছে, তাই আপাতত অ্যাপে দেওয়া হয়নি। সংশোধন শেষ হলেই বইটি Zenovia World-এ পুরোটা পড়া যাবে।\n\nআপনার ভালোবাসা আর অপেক্ষার জন্য ধন্যবাদ।\n\nউপস্থাপনায়: মাহমুদ হাসান"}, {"id": "seed-2", "seed": true, "title": "নিস্তব্ধ রাতের ডায়েরি", "author": "মাহমুদ হাসান", "genre": "উপন্যাস", "year": 2026, "rating": 4.5, "cover": "", "desc": "চিঠি আর ডায়েরির পাতায় লেখা এক আত্মজৈবনিক উপন্যাস। শীঘ্রই আসছে।", "date": 1765100000000, "text": "# শীঘ্রই আসছে\n\nএই বইটির পূর্ণ লেখা শীঘ্রই Zenovia World-এ আসছে।\n\nআপনার ভালোবাসা আর অপেক্ষার জন্য ধন্যবাদ।\n\nউপস্থাপনায়: মাহমুদ হাসান"}, {"id": "seed-3", "seed": true, "title": "আমাদের জীবনের কথা", "author": "হাসান মাহমুদ", "genre": "জীবনী", "year": 2026, "rating": 5, "cover": "", "desc": "জীবনের ছোট ছোট মুহূর্ত, সংগ্রাম আর ভালোবাসার কথা। শীঘ্রই আসছে।", "date": 1765200000000, "text": "# শীঘ্রই আসছে\n\nএই বইটির পূর্ণ লেখা শীঘ্রই Zenovia World-এ আসছে।\n\nআপনার ভালোবাসা আর অপেক্ষার জন্য ধন্যবাদ।\n\nউপস্থাপনায়: মাহমুদ হাসান"}, {"id": "seed-4", "seed": true, "title": "মনের মাধুরীতে জমে থাকা না বলা কথা", "author": "মাহমুদ হাসান", "genre": "উপন্যাস", "year": 2026, "rating": 5, "cover": "", "desc": "মাধবীকে ঘিরে মনের মাধুরীতে জমে থাকা না বলা কথার উপন্যাস। শীঘ্রই আসছে।", "date": 1765300000000, "text": "# শীঘ্রই আসছে\n\nএই বইটির পূর্ণ লেখা শীঘ্রই Zenovia World-এ আসছে।\n\nআপনার ভালোবাসা আর অপেক্ষার জন্য ধন্যবাদ।\n\nউপস্থাপনায়: মাহমুদ হাসান"}];
 let zenBooks=store.get("zen_books",null);
-if(!Array.isArray(zenBooks)){zenBooks=SEED_BOOKS.slice();store.set("zen_books",zenBooks)}
-const saveZen=()=>store.set("zen_books",zenBooks);
+const saveZen=()=>{if(store.set("zen_books",zenBooks))return true;
+try{localStorage.setItem("zen_books",JSON.stringify(zenBooks.filter(b=>!b.seed&&!String(b.id).startsWith("seed-"))))}catch(e){}
+return false};
+if(!Array.isArray(zenBooks)){zenBooks=SEED_BOOKS.slice();if(saveZen())store.set("autoin_seed_version",SEED_VERSION)}
+else if(store.get("autoin_seed_version",null)!==SEED_VERSION){
+zenBooks=zenBooks.filter(b=>!b.seed&&!String(b.id).startsWith("seed-")).concat(SEED_BOOKS);
+if(saveZen())store.set("autoin_seed_version",SEED_VERSION)}
 let db;
 const dbReady=new Promise((ok,no)=>{const r=indexedDB.open("zenovia",2);
 r.onupgradeneeded=()=>{const d=r.result;["meta","files"].forEach(n=>d.objectStoreNames.contains(n)||d.createObjectStore(n,{keyPath:"id"}))};
@@ -476,6 +706,7 @@ else{zenBooks.unshift({id:"z"+Date.now(),date:Date.now(),...d});toast("প্র
 saveZen();clearPublish();drawMyBooks();drawHome();go("books")};
 $("pubCancel").onclick=clearPublish;
 $("pubPreview").onclick=()=>{const d=publishData();
+pushLayer("pub-preview",()=>{$("previewBox").innerHTML=""});
 $("previewBox").innerHTML='<div class="glass item" style="margin-top:14px">'+coverHTML({id:"pv",...d},"cover")+'<div style="flex:1"><b>'+esc(d.title||"(নাম নেই)")+'</b><small>'+esc(d.author)+" · "+esc(d.genre)+'</small><div class="stars">'+stars(d.rating)+'</div><small>'+esc(d.desc)+'</small><p style="white-space:pre-wrap;margin-top:8px">'+esc(d.text.slice(0,400))+(d.text.length>400?"…":"")+"</p></div></div>"};
 function drawMyBooks(){const mine=zenBooks.filter(b=>!b.seed),box=$("myBooks");
 box.innerHTML=mine.length?mine.map(b=>'<div class="glass item">'+coverHTML(b,"cover")+'<div style="flex:1"><b>'+esc(b.title)+'</b><small>'+esc(b.author||"")+" · "+esc(b.genre||"")+'</small></div><div class="row" style="margin:0"><button class="btn small" data-read="'+esc(b.id)+'" data-src="zen">পড়ুন</button><button class="btn alt small" data-edit="'+esc(b.id)+'">সম্পাদনা</button><button class="btn alt small" data-delz="'+esc(b.id)+'">মুছুন</button></div></div>').join("")
@@ -519,12 +750,13 @@ if(book.kind==="text")text=f.text;else book._blob=f.blob}
 if(!book){toast("বইটি পাওয়া যায়নি");return}
 cur={...book,src,text};pageNo=book.page||1;zoom=1;
 $("reader").classList.add("on");$("readerExtra").innerHTML="";
+pushLayer("reader",closeBook);
 if(book.kind==="pdf"&&src!=="zen"){
-if(!window.pdfjsLib){toast("PDF রিডার লোড হয়নি, ইন্টারনেট চালু করুন");closeBook();return}
+if(!window.pdfjsLib){toast("PDF রিডার লোড হয়নি, ইন্টারনেট চালু করুন");closeBookUI();return}
 $("txt").style.display="none";$("cv").style.display="inline-block";$("rp").hidden=$("rn").hidden=false;
 $("rChapter").hidden=true;$("rinfo").textContent="লোড হচ্ছে…";
 try{pdf=await pdfjsLib.getDocument({data:await book._blob.arrayBuffer()}).promise;
-pageNo=Math.min(pageNo,pdf.numPages);showPage()}catch(e){toast("এই PDF খোলা যায়নি");closeBook()}
+pageNo=Math.min(pageNo,pdf.numPages);showPage()}catch(e){toast("এই PDF খোলা যায়নি");closeBookUI()}
 }else{
 $("cv").style.display="none";$("txt").style.display="block";$("rp").hidden=$("rn").hidden=true;
 const chs=chaptersOf(text);cur.chapters=chs;
@@ -593,7 +825,8 @@ const all=store.get("zen_comments",{});all[cur.id]=all[cur.id]||[];
 all[cur.id].push({name:$("cName").value.trim()||"পাঠক",text:t,date:Date.now()});
 store.set("zen_comments",all);toast("মন্তব্য যোগ হয়েছে");renderReaderExtra()}}
 function closeBook(){$("reader").classList.remove("on");if(pdf){pdf.destroy();pdf=null}cur=null;drawBooks();drawHome()}
-$("rx").onclick=closeBook;
+function closeBookUI(){if(!requestClose("reader"))closeBook()}
+$("rx").onclick=closeBookUI;
 
 /* ভিডিও তালিকা ও প্লেয়ার */
 let vids=[],vidListView=false;
@@ -610,19 +843,21 @@ list.sort((a,b)=>$("vidSort").value==="size"?b.f.size-a.f.size:a.f.name.localeCo
 box.innerHTML=list.length?list.map(x=>'<div class="glass vcard"><div class="vthumb"><svg viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></svg></div><b style="overflow-wrap:anywhere">'+esc(x.f.name)+'</b><br><small style="color:var(--mute)">'+(x.f.size/1048576).toFixed(1)+' MB</small><div class="row"><button class="btn small" data-play="'+x.i+'">চালান</button><button class="btn alt small" data-editv="'+x.i+'">এডিট</button></div></div>').join("")
 :'<div class="empty" style="grid-column:1/-1">ভিডিও বেছে নিলে এখানে তালিকা আসবে।</div>';
 $$("#vidList [data-play]").forEach(el=>el.onclick=()=>playVideo(vids[+el.dataset.play]));
-$$("#vidList [data-editv]").forEach(el=>el.onclick=()=>{loadEdit(vids[+el.dataset.editv]);go("edit")})}
+$$("#vidList [data-editv]").forEach(el=>el.onclick=()=>{go("edit");loadEdit(vids[+el.dataset.editv])})}
 const pv=$("pv");let pvUrl="",pvKey="",bright=1;
 const fmtT=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 function hud(m){const h=$("hud");h.textContent=m;h.style.opacity=1;clearTimeout(hud.h);hud.h=setTimeout(()=>h.style.opacity=0,900)}
 function playVideo(f){if(pvUrl)URL.revokeObjectURL(pvUrl);
 pvUrl=URL.createObjectURL(f);pv.src=pvUrl;pvKey="autoin_vpos_"+f.name+"_"+f.size;
-$("player").classList.add("on");bright=1;pv.style.filter="";
+$("player").classList.add("on");$("pTitle").textContent=f.name;bright=1;pv.style.filter="";
+pushLayer("player",closePlayer);
 pv.onloadedmetadata=()=>{const saved=+localStorage.getItem(pvKey)||0;
 if(saved>3&&saved<pv.duration-5){pv.currentTime=saved;toast("আগের জায়গা থেকে চলছে")}pv.play().catch(()=>{})}}
 function closePlayer(){try{localStorage.setItem(pvKey,pv.currentTime)}catch(e){}
 pv.pause();pv.removeAttribute("src");pv.load();
 if(pvUrl)URL.revokeObjectURL(pvUrl);pvUrl="";$("player").classList.remove("on")}
-$("pClose").onclick=closePlayer;
+function closePlayerUI(){if(!requestClose("player"))closePlayer()}
+$("pClose").onclick=closePlayerUI;$("pBack").onclick=closePlayerUI;
 $("pPlay").onclick=()=>pv.paused?pv.play():pv.pause();
 pv.addEventListener("play",()=>$("pPlay").textContent="থামান");
 pv.addEventListener("pause",()=>{$("pPlay").textContent="চালান";
@@ -659,82 +894,373 @@ else if(/^https?:\/\//i.test(u)&&/\.(mp4|webm|ogg)(\?|$)/i.test(u)){o.innerHTML=
 else if(/^https?:\/\//i.test(u))o.innerHTML='<p class="empty">এই লিংক সরাসরি চালানো যায় না। <a href="'+esc(u)+'" target="_blank" rel="noopener">নতুন ট্যাবে খুলুন</a></p>';
 else o.innerHTML='<p class="empty">সঠিক লিংক বসান (https:// দিয়ে শুরু)।</p>'};
 
-/* এডিটর */
-const ev=document.createElement("video");ev.playsInline=true;
+/* এডিটর (CapCut-স্টাইল) */
+const ev=document.createElement("video");ev.playsInline=true;ev.preload="auto";
+const mus=document.createElement("audio");mus.loop=true;mus.preload="auto";
 const ec=$("ec"),ex=ec.getContext("2d");
-const PRE=[["স্বাভাবিক",""],["উজ্জ্বল রঙ (Vivid)","saturate(1.6) contrast(1.12)"],["উষ্ণ (Warm)","sepia(.45) saturate(1.3) hue-rotate(-8deg)"],
-["ঠান্ডা (Cool)","hue-rotate(22deg) saturate(1.1) brightness(1.03)"],["সাদাকালো (Mono)","grayscale(1) contrast(1.08)"],["সেপিয়া (Sepia)","sepia(.85)"]];
-const POS=[["উপরে",.12],["মাঝে",.5],["নিচে",.88]];
-const ARS=[["আসল আকার",0],["16:9",16/9],["9:16",9/16],["1:1",1],["4:5",4/5]];
-let E={f:"",p:.88,ar:0,rot:0},rec=null,editUrl="";
+const PRE=[["স্বাভাবিক",""],["উজ্জ্বল রঙ","saturate(1.6) contrast(1.12)"],["সিনেমা","contrast(1.18) saturate(.85) brightness(.96)"],
+["উষ্ণ","sepia(.45) saturate(1.3) hue-rotate(-8deg)"],["ঠান্ডা","hue-rotate(22deg) saturate(1.1) brightness(1.03)"],
+["ফ্যাকাশে","saturate(.55) brightness(1.08) contrast(.92)"],["সাদাকালো","grayscale(1) contrast(1.08)"],["সেপিয়া","sepia(.85)"]];
+const POS=[["উপরে",.14],["মাঝে",.5],["নিচে",.86]];
+const ARS=[["আসল আকার",0],["9:16 Reels",9/16],["16:9 YouTube",16/9],["1:1 বর্গ",1],["4:5 পোস্ট",4/5]];
+const SPS=[["0.25x স্লো",.25],["0.5x স্লো",.5],["0.75x",.75],["1x স্বাভাবিক",1],["1.5x",1.5],["2x দ্রুত",2]];
+let E=null,rec=null,editUrl="",musUrl="",thumbTok=0,hist=[],future=[],histBusy=0,selSeg=0,tlZoom=1,rulerKey="",expCancel=false,resCap=720,musPeaks=null,musFileName="";
+function freshE(dur){return{f:"",p:.86,ar:0,rot:0,dur:dur||0,segs:dur?[{s:0,e:dur}]:[],orig:false,jump:0,guides:false}}
+E=freshE(0);
 function chipRow(box,items,activeIdx,fn){$(box).innerHTML="";
 items.forEach((it,i)=>{const b=document.createElement("button");b.className="chip"+(i===activeIdx?" on":"");b.textContent=it[0];
-b.onclick=()=>{$$("#"+box+" .chip").forEach(c=>c.classList.remove("on"));b.classList.add("on");fn(it[1])};$(box).appendChild(b)})}
-chipRow("fl",PRE,0,v=>E.f=v);chipRow("tp",POS,2,v=>E.p=v);chipRow("arChips",ARS,0,v=>E.ar=v);
-const filt=()=>"brightness("+$("br").value+"%) contrast("+$("co").value+"%) saturate("+$("sa").value+"%) "+E.f;
+b.onclick=()=>{pushHist();$$("#"+box+" .chip").forEach(c=>c.classList.remove("on"));b.classList.add("on");fn(it[1])};$(box).appendChild(b)})}
+function setChips(box,idx){$$("#"+box+" .chip").forEach((c,i)=>c.classList.toggle("on",i===idx))}
+const filt=()=>E.orig?"":("brightness("+$("br").value+"%) contrast("+$("co").value+"%) saturate("+$("sa").value+"%) "+E.f);
+const keptDur=()=>E.segs.reduce((a,g)=>a+(g.e-g.s),0);
+const segAt=t=>E.segs.findIndex(g=>t>=g.s-.001&&t<g.e-.001);
+function keptPos(t){let a=0;for(const g of E.segs){if(t>=g.e)a+=g.e-g.s;else if(t>g.s){a+=t-g.s;break}else break}return a}
+/* ইতিহাস (undo) */
+function snap(){return JSON.stringify({segs:E.segs,f:E.f,p:E.p,ar:E.ar,rot:E.rot,
+br:$("br").value,co:$("co").value,sa:$("sa").value,sp:$("sp").value,tx:$("tx").value,ts:$("ts").value,
+tc:$("tc").value,tbg:$("tbg").checked,vol:$("vol").value,mu:$("mu").checked,musVol:$("musVol").value})}
+function pushHist(){if(!E.dur)return;const s=snap();if(hist[hist.length-1]!==s){hist.push(s);if(hist.length>40)hist.shift();future=[]}updUndoBtns()}
+function updUndoBtns(){$("edUndo2").disabled=!hist.length;$("edRedo").disabled=!future.length}
+function pushHistSoon(){const n=Date.now();if(n-histBusy>700){pushHist();histBusy=n}}
+function restore(s){const o=JSON.parse(s);E.segs=o.segs;E.f=o.f;E.p=o.p;E.ar=o.ar;E.rot=o.rot;
+$("br").value=o.br;$("co").value=o.co;$("sa").value=o.sa;$("sp").value=o.sp;$("tx").value=o.tx;
+$("ts").value=o.ts;$("tc").value=o.tc;$("tbg").checked=o.tbg;$("vol").value=o.vol;$("mu").checked=o.mu;$("musVol").value=o.musVol;
+setChips("fl",Math.max(0,PRE.findIndex(x=>x[1]===E.f)));setChips("tp",Math.max(0,POS.findIndex(x=>x[1]===E.p)));
+setChips("arChips",Math.max(0,ARS.findIndex(x=>x[1]===E.ar)));setChips("spChips",SPS.findIndex(x=>x[1]==+$("sp").value));
+sizeCanvas();upd();drawTl()}
+function doUndo(){if(!hist.length){toast("ফিরিয়ে আনার মতো কিছু নেই");return}
+future.push(snap());restore(hist.pop());updUndoBtns();toast("আগের অবস্থায় ফিরিয়ে আনা হয়েছে")}
+function doRedo(){if(!future.length){toast("আবার করার মতো কিছু নেই");return}
+hist.push(snap());restore(future.pop());updUndoBtns();toast("আবার করা হয়েছে")}
+$("edUndo").onclick=doUndo;$("edUndo2").onclick=doUndo;$("edRedo").onclick=doRedo;
+$("edReset").onclick=()=>{if(!E.dur)return;pushHist();
+E.f="";E.p=.86;E.ar=0;E.rot=0;E.segs=[{s:0,e:E.dur}];
+$("br").value=$("co").value=$("sa").value=100;$("sp").value=1;$("tx").value="";$("ts").value=40;
+$("tc").value="#ffffff";$("tbg").checked=false;$("vol").value=100;$("mu").checked=false;
+setChips("fl",0);setChips("tp",2);setChips("arChips",0);setChips("spChips",3);
+sizeCanvas();upd();drawTl();toast("সব এডিট রিসেট হয়েছে")};
+$("edOrig").onclick=()=>{E.orig=!E.orig;$("edOrig").classList.toggle("gold",E.orig);
+$("edOrig").setAttribute("aria-pressed",E.orig);toast(E.orig?"আসল ভিডিও দেখাচ্ছে (ফিল্টার/লেখা ছাড়া)":"এডিট করা রূপ দেখাচ্ছে")};
+/* টুলবার ও প্যানেল */
+const TOOLS=[["cut","কাটা",'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 7.9 20 19M8.1 16.1 20 5"/>'],
+["speed","গতি",'<path d="M12 14l4-4"/><path d="M3.5 15a9 9 0 1 1 17 0"/><path d="M3 19h18"/>'],
+["filter","ফিল্টার",'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h13M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>'],
+["text","লেখা",'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>'],
+["audio","অডিও",'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'],
+["ratio","অনুপাত",'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15h18"/>'],
+["rotate","ঘোরানো",'<path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/>'],
+["shot","স্ক্রিনশট",'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>']];
+TOOLS.forEach(([id,label,path])=>{const b=document.createElement("button");b.className="edtool"+(id==="cut"?" on":"");
+b.dataset.tool=id;b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+path+"</svg>"+esc(label);
+b.onclick=()=>{if(id==="cut"&&layerStack.length&&layerStack[layerStack.length-1].name==="editor-panel"){history.back();return}
+if(id==="rotate"){if(!E.dur){toast("আগে ভিডিও বেছে নিন");return}
+pushHist();E.rot=(E.rot+90)%360;sizeCanvas();toast("ঘোরানো হয়েছে ("+E.rot+"°) — সেভেও থাকবে");return}
+if(id==="shot"){shot();return}
+showPanel(id)};
+$("edBar").appendChild(b)});
+function showPanel(id){
+$$(".edtool").forEach(x=>x.classList.toggle("on",x.dataset.tool===id));
+$$(".edpanel").forEach(p=>{p.hidden=p.id!=="pan-"+id;
+if(!p.hidden){p.classList.remove("sheet-in");void p.offsetWidth;p.classList.add("sheet-in")}});
+if(id!=="cut")pushLayer("editor-panel",()=>showPanel("cut"))}
+chipRow("fl",PRE,0,v=>E.f=v);chipRow("tp",POS,2,v=>E.p=v);
+chipRow("arChips",ARS,0,v=>{E.ar=v;sizeCanvas()});
+chipRow("spChips",SPS,3,v=>{$("sp").value=v;upd()});
+/* ক্যানভাসের আকার: অনুপাত + ঘোরানো, সর্বোচ্চ 720p */
+function sizeCanvas(){if(!ev.videoWidth)return;
+let rw=ev.videoWidth,rh=ev.videoHeight;
+if(E.rot===90||E.rot===270)[rw,rh]=[rh,rw];
+let cw=rw,ch=rh;
+if(E.ar){if(rw/rh>E.ar)cw=rh*E.ar;else ch=rw/E.ar}
+const sc=Math.min(1,(resCap===480?854:1280)/cw,resCap/ch);
+ec.width=Math.max(2,Math.round(cw*sc/2)*2);ec.height=Math.max(2,Math.round(ch*sc/2)*2)}
+function drawFrame(){const w=ec.width,h=ec.height;
+ex.fillStyle="#000";ex.fillRect(0,0,w,h);
+if(!ev.videoWidth)return;
+ex.save();ex.translate(w/2,h/2);ex.rotate((E.orig?0:E.rot)*Math.PI/180);
+const tw=(E.rot===90||E.rot===270)&&!E.orig?h:w,th=(E.rot===90||E.rot===270)&&!E.orig?w:h;
+const sc=Math.max(tw/ev.videoWidth,th/ev.videoHeight);
+ex.filter=filt();
+ex.drawImage(ev,-ev.videoWidth*sc/2,-ev.videoHeight*sc/2,ev.videoWidth*sc,ev.videoHeight*sc);
+ex.restore();ex.filter="none";
+const t=E.orig?"":$("tx").value.trim();
+if(t){const s=+$("ts").value*w/640;ex.font='700 '+s+'px "Noto Sans Bengali",sans-serif';
+ex.textAlign="center";ex.textBaseline="middle";
+const twd=Math.min(w-24,ex.measureText(t).width);
+if($("tbg").checked){ex.fillStyle="rgba(0,0,0,.55)";
+const bx=(w-twd)/2-14,by=h*E.p-s*.75,bw=twd+28,bh=s*1.5;
+ex.beginPath();if(ex.roundRect)ex.roundRect(bx,by,bw,bh,s*.35);else ex.rect(bx,by,bw,bh);ex.fill()}
+ex.lineWidth=Math.max(2,s/7);ex.strokeStyle="rgba(0,0,0,.7)";ex.fillStyle=$("tc").value;
+ex.strokeText(t,w/2,h*E.p,w-24);ex.fillText(t,w/2,h*E.p,w-24)}}
+/* টাইমলাইন */
+function drawRuler(){const key=E.dur+"|"+tlZoom;if(key===rulerKey)return;rulerKey=key;
+const r=$("edRuler");r.innerHTML="";if(!E.dur)return;
+const step=E.dur/tlZoom>90?10:E.dur/tlZoom>36?5:E.dur/tlZoom>14?2:1;
+for(let t=0;t<=E.dur+.001;t+=step/2){const i=document.createElement("i");
+if(Math.abs(t/step-Math.round(t/step))<.01){i.className="big";
+const b=document.createElement("b");b.style.left=(t/E.dur*100)+"%";b.textContent=fmtT(t);r.appendChild(b)}
+i.style.left=(t/E.dur*100)+"%";r.appendChild(i)}}
+function drawTextTrack(){const box=$("edTextTrack"),t=$("tx").value.trim();box.innerHTML="";
+if(!t||!E.dur)return;const c=document.createElement("div");c.className="edtextchip";
+c.textContent="T · "+t;box.appendChild(c)}
+function drawAudioTrack(){const box=$("edAudioTrack");box.innerHTML="";
+if(musPeaks&&musPeaks.length){musPeaks.forEach(v=>{const i=document.createElement("i");
+i.style.height=Math.max(12,Math.round(v*100))+"%";box.appendChild(i)});
+const sp=document.createElement("span");sp.textContent=musFileName;box.appendChild(sp)}
+else{const sp=document.createElement("span");
+sp.textContent="অডিও ট্র্যাক — গান যোগ করলে এখানে দেখা যাবে";box.appendChild(sp)}}
+function drawTl(){const d=E.dur||1,box=$("edSegs");box.innerHTML="";
+if(selSeg>=E.segs.length)selSeg=Math.max(0,E.segs.length-1);
+const cur=segAt(ev.currentTime);
+E.segs.forEach((g,i)=>{const el=document.createElement("div");
+el.className="edseg"+(i===selSeg?" sel":i===cur?" cur":"");
+el.style.left=(g.s/d*100)+"%";el.style.width=((g.e-g.s)/d*100)+"%";box.appendChild(el)});
+if(E.segs.length){$("edH0").style.left="calc("+(E.segs[0].s/d*100)+"% - 0px)";
+$("edH1").style.left="calc("+(E.segs[E.segs.length-1].e/d*100)+"% - 20px)";
+const sg=E.segs[selSeg],show=E.segs.length>1;
+$("edSelH0").hidden=$("edSelH1").hidden=!show;
+if(show){$("edSelH0").style.left="calc("+(sg.s/d*100)+"% - 0px)";
+$("edSelH1").style.left="calc("+(sg.e/d*100)+"% - 16px)"}}
+$("edPlay").style.left=(Math.min(ev.currentTime,d)/d*100)+"%";
+$("edBubble").style.left=(Math.min(ev.currentTime,d)/d*100)+"%";
+$("edBubble").textContent=fmtT(ev.currentTime);
+$("edTime").textContent=fmtT(ev.currentTime)+" / "+fmtT(E.dur);
+$("edSel").textContent=E.dur?("রাখা অংশ: "+E.segs.length+"টি · মোট "+keptDur().toFixed(1)+" সেকেন্ড"):"কাটা অংশ: —";
+const sl=$("edSegList");sl.innerHTML="";
+E.segs.forEach((g,i)=>{const b=document.createElement("button");b.className="chip"+(i===selSeg?" on":"");
+b.textContent=(i+1)+". "+g.s.toFixed(1)+"–"+g.e.toFixed(1)+"s";
+b.onclick=()=>{selSeg=i;ev.pause();ev.currentTime=g.s+.01;drawTl()};sl.appendChild(b)});
+if(E.segs.length){$("st").value=E.segs[0].s;$("en").value=E.segs[E.segs.length-1].e;
+$("sv").textContent=E.segs[0].s.toFixed(1);$("enV").textContent=E.segs[E.segs.length-1].e.toFixed(1)}
+drawRuler();drawTextTrack()}
+let dragMode=null;
+function tlPos(e){const r=$("edTl").getBoundingClientRect();
+return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*E.dur}
+$("edTl").addEventListener("pointerdown",e=>{if(!E.dur)return;
+dragMode=e.target.id==="edH0"?"h0":e.target.id==="edH1"?"h1":
+e.target.id==="edSelH0"?"sh0":e.target.id==="edSelH1"?"sh1":"scrub";
+pushHist();$("edTl").setPointerCapture(e.pointerId);
+$("edBubble").classList.add("show");tlMove(e)});
+$("edTl").addEventListener("pointermove",e=>{if(dragMode)tlMove(e)});
+$("edTl").addEventListener("pointerup",()=>{dragMode=null;
+setTimeout(()=>$("edBubble").classList.remove("show"),450);drawTl()});
+function snapT(t){let best=t,bd=.18;
+E.segs.forEach(g=>{[g.s,g.e].forEach(x=>{if(Math.abs(x-t)<bd){bd=Math.abs(x-t);best=x}})});
+return best}
+function tlMove(e){const t=snapT(tlPos(e));
+if(dragMode==="scrub"){ev.currentTime=t;const i=segAt(t);if(i>=0)selSeg=i}
+else if(dragMode==="h0"&&E.segs.length){E.segs[0].s=Math.min(t,E.segs[0].e-.2)}
+else if(dragMode==="h1"&&E.segs.length){const g=E.segs[E.segs.length-1];g.e=Math.max(t,g.s+.2)}
+else if(dragMode==="sh0"&&E.segs[selSeg]){const g=E.segs[selSeg];
+const lo=selSeg>0?E.segs[selSeg-1].e:0;g.s=Math.max(lo,Math.min(t,g.e-.2))}
+else if(dragMode==="sh1"&&E.segs[selSeg]){const g=E.segs[selSeg];
+const hi=selSeg<E.segs.length-1?E.segs[selSeg+1].s:E.dur;g.e=Math.min(hi,Math.max(t,g.s+.2))}
+drawTl()}
+/* টাইমলাইন জুম */
+function setZoom(z){tlZoom=Math.max(1,Math.min(6,z));
+$("edTl").style.width=(tlZoom*100)+"%";
+$("edZoomLbl").textContent=Math.round(tlZoom*100)+"%";rulerKey="";drawTl()}
+$("edZoomIn").onclick=()=>setZoom(tlZoom*1.5);
+$("edZoomOut").onclick=()=>setZoom(tlZoom/1.5);
+/* ফিল্মস্ট্রিপ থাম্বনেইল */
+async function thumbs(){const tok=++thumbTok,strip=$("edStrip");strip.innerHTML="";
+if(!E.dur||!editUrl)return;
+const tv=document.createElement("video");tv.muted=true;tv.playsInline=true;tv.preload="auto";tv.src=editUrl;
+const n=Math.max(6,Math.min(12,Math.round(E.dur/4)));
+const c=document.createElement("canvas");c.width=96;c.height=64;const cx=c.getContext("2d");
+await new Promise(r=>{tv.onloadedmetadata=r;setTimeout(r,2500)});
+for(let i=0;i<n;i++){if(tok!==thumbTok)return;
+tv.currentTime=E.dur*(i+.5)/n;
+await new Promise(r=>{tv.onseeked=r;setTimeout(r,1200)});
+if(tok!==thumbTok||!tv.videoWidth)continue;
+const sc=Math.max(96/tv.videoWidth,64/tv.videoHeight);
+cx.drawImage(tv,(96-tv.videoWidth*sc)/2,(64-tv.videoHeight*sc)/2,tv.videoWidth*sc,tv.videoHeight*sc);
+const img=document.createElement("img");img.alt="";img.src=c.toDataURL("image/jpeg",.55);strip.appendChild(img)}
+tv.removeAttribute("src");tv.load()}
+/* লোড */
 $("editIn").onchange=e=>{if(e.target.files[0])loadEdit(e.target.files[0]);e.target.value=""};
+$("editIn2").onchange=e=>{if(e.target.files[0])loadEdit(e.target.files[0]);e.target.value=""};
+function showRecent(){const r=store.get("autoin_recent_project",null);
+$("edRecent").textContent=r?("সাম্প্রতিক প্রজেক্ট: "+r.name+" · "+r.when):""}
+showRecent();
+$("edProj").value=store.get("autoin_project_name","আমার প্রজেক্ট")||"আমার প্রজেক্ট";
+$("edProj").addEventListener("input",()=>store.set("autoin_project_name",$("edProj").value));
+$("edGuidesBtn").onclick=()=>{E.guides=!E.guides;
+$("edGuides").classList.toggle("on",E.guides);
+$("edGuidesBtn").setAttribute("aria-pressed",E.guides);
+toast(E.guides?"সেফ-এরিয়া গাইড চালু":"গাইড বন্ধ")};
+function closeEditorProject(){ev.pause();mus.pause();
+$("edEmpty").hidden=false;$("edit").classList.add("no-project");
+$("edExpSheet").hidden=true;showRecent()}
+$("edBack").onclick=()=>{
+if(!$("edit").classList.contains("no-project")){
+if(!requestClose("editor-project"))closeEditorProject()}
+else go("home")};
 function loadEdit(f){if(editUrl)URL.revokeObjectURL(editUrl);
-editUrl=URL.createObjectURL(f);ev.src=editUrl;$("eHint").style.display="none";E.rot=0;ec.style.transform="";
-ev.onloadedmetadata=()=>{const w=Math.min(ev.videoWidth||640,720);
-ec.width=w;ec.height=Math.max(2,Math.round(w*(ev.videoHeight||360)/(ev.videoWidth||640)));
-const d=Math.floor((ev.duration||0)*10)/10;$("st").max=$("en").max=$("tl").max=d;
-$("st").value=0;$("en").value=d;$("tl").value=0;upd();ev.currentTime=0}}
-function upd(){let s=+$("st").value,en=+$("en").value;
-if(s>en-0.2){if(document.activeElement===$("st")){s=Math.max(0,en-0.2);$("st").value=s}
-else{en=s+0.2;$("en").value=en}}
-$("sv").textContent=(+$("st").value).toFixed(1);$("enV").textContent=(+$("en").value).toFixed(1);
-$("spV").textContent=$("sp").value;ev.playbackRate=+$("sp").value;if(!rec)ev.muted=$("mu").checked}
-["st","en","sp","mu"].forEach(i=>$(i).addEventListener("input",upd));
-$("rotBtn").onclick=()=>{E.rot=(E.rot+90)%360;ec.style.transform="rotate("+E.rot+"deg)";toast("প্রিভিউ ঘোরানো হয়েছে ("+E.rot+"°)")};
-$("pl").onclick=()=>{if(!ev.src){toast("আগে ভিডিও বেছে নিন");return}
-if(ev.paused){if(ev.currentTime>=+$("en").value-.1)ev.currentTime=+$("st").value;ev.play()}else ev.pause()};
-$("tl").addEventListener("input",()=>{ev.currentTime=+$("tl").value});
-function drawFrame(ctx,w,h){ctx.filter=filt();
-if(E.rot===90||E.rot===270){ctx.save();ctx.translate(w/2,h/2);ctx.rotate(E.rot*Math.PI/180);
-const sc=Math.max(w/ec.height,h/ec.width);ctx.drawImage(ev,-ec.height*sc/2,-ec.width*sc/2,ec.height*sc,ec.width*sc);ctx.restore()}
-else if(E.rot===180){ctx.save();ctx.translate(w/2,h/2);ctx.rotate(Math.PI);ctx.drawImage(ev,-w/2,-h/2,w,h);ctx.restore()}
-else ctx.drawImage(ev,0,0,w,h);
-ctx.filter="none";const t=$("tx").value;
-if(t){const s=+$("ts").value*w/640;ctx.font='700 '+s+'px "Noto Sans Bengali",sans-serif';
-ctx.textAlign="center";ctx.lineWidth=s/6;ctx.strokeStyle="rgba(0,0,0,.7)";ctx.fillStyle=$("tc").value;
-ctx.strokeText(t,w/2,h*E.p,w-20);ctx.fillText(t,w/2,h*E.p,w-20)}}
-function frame(){
-if(ev.videoWidth){drawFrame(ex,ec.width,ec.height);
-if(!ev.paused){if(ev.currentTime>=+$("en").value||ev.ended){ev.pause();if(rec)rec.stop()}
-$("tl").value=ev.currentTime;
-if(rec){const span=Math.max(.1,+$("en").value-+$("st").value);
-const pct=Math.min(100,Math.max(0,(ev.currentTime-+$("st").value)/span*100));
-$("expBar").style.width=pct+"%";$("prog").textContent="সেভ হচ্ছে… "+Math.round(pct)+"% — অ্যাপ বন্ধ করবেন না।"}}
-$("pl").textContent=ev.paused?"চালান":"থামান"}
+editUrl=URL.createObjectURL(f);ev.src=editUrl;$("eHint").style.display="none";
+$("edEmpty").hidden=true;$("edit").classList.remove("no-project");
+hist=[];future=[];selSeg=0;setZoom(1);
+pushLayer("editor-project",closeEditorProject);
+const base=f.name.replace(/\.[^.]+$/,"");
+if($("edProj").value==="আমার প্রজেক্ট"||!$("edProj").value){$("edProj").value=base;
+store.set("autoin_project_name",base)}
+store.set("autoin_recent_project",{name:f.name,
+when:new Date().toLocaleString("bn-BD",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})});
+ev.onloadedmetadata=()=>{E=freshE(Math.floor((ev.duration||0)*10)/10);
+$("st").max=$("en").max=E.dur;sizeCanvas();upd();ev.currentTime=Math.min(.01,E.dur);
+updUndoBtns();drawTl();thumbs();toast("ভিডিও তৈরি — টাইমলাইনে কেটে এডিট করুন")}}
+function upd(){$("spV").textContent=(+$("sp").value).toFixed(2).replace(/0$/,"");
+ev.playbackRate=+$("sp").value;
+$("volV").textContent=$("vol").value;$("musVolV").textContent=$("musVol").value;
+applyAudio()}
+["br","co","sa","ts"].forEach(i=>$(i).addEventListener("input",pushHistSoon));
+$("tx").addEventListener("input",()=>{pushHistSoon();drawTextTrack()});
+$("sp").addEventListener("input",()=>{pushHistSoon();upd();setChips("spChips",SPS.findIndex(x=>x[1]==+$("sp").value))});
+$("st").addEventListener("input",()=>{if(!E.segs.length)return;pushHistSoon();
+E.segs[0].s=Math.min(+$("st").value,E.segs[0].e-.2);drawTl()});
+$("en").addEventListener("input",()=>{if(!E.segs.length)return;pushHistSoon();
+const g=E.segs[E.segs.length-1];g.e=Math.max(+$("en").value,g.s+.2);drawTl()});
+/* কাটা / ভাগ / মুছুন */
+$("edSplit").onclick=()=>{const t=ev.currentTime,i=segAt(t);
+if(i<0||t-E.segs[i].s<.15||E.segs[i].e-t<.15){toast("ভাগ করতে প্লেহেড অংশের মাঝখানে রাখুন");return}
+pushHist();const g=E.segs[i];
+E.segs.splice(i,1,{s:g.s,e:t},{s:t,e:g.e});selSeg=i;drawTl();toast("দুই ভাগ হয়েছে — অপ্রয়োজনীয় অংশ মুছে ফেলুন")};
+$("edDelSeg").onclick=()=>{if(E.segs.length<2){toast("একটাই অংশ আছে — আগে ভাগ করুন");return}
+let i=segAt(ev.currentTime);if(i<0)i=selSeg;pushHist();E.segs.splice(i,1);selSeg=Math.max(0,Math.min(i,E.segs.length-1));
+const nxt=E.segs[Math.min(i,E.segs.length-1)];ev.pause();ev.currentTime=nxt.s+.01;
+drawTl();toast("অংশ মুছে ফেলা হয়েছে")};
+$("edFull").onclick=()=>{if(!E.dur)return;pushHist();E.segs=[{s:0,e:E.dur}];drawTl();toast("পুরো ভিডিও ফিরিয়ে আনা হয়েছে")};
+/* অডিও: ভলিউম, গান, মিক্সিং */
+let AC=null,evGain=null,musGain=null,mixDest=null;
+function initAudio(){if(AC)return true;
+try{AC=new(window.AudioContext||window.webkitAudioContext)();
+evGain=AC.createGain();musGain=AC.createGain();mixDest=AC.createMediaStreamDestination();
+AC.createMediaElementSource(ev).connect(evGain);
+AC.createMediaElementSource(mus).connect(musGain);
+[evGain,musGain].forEach(g=>{g.connect(AC.destination);g.connect(mixDest)});
+ev.muted=false;mus.volume=1;applyAudio();return true}catch(e){AC=null;return false}}
+function applyAudio(){const v=$("mu").checked?0:+$("vol").value/100,mv=+$("musVol").value/100;
+if(AC&&evGain){evGain.gain.value=v;musGain.gain.value=mv}
+else{ev.volume=Math.min(1,v);ev.muted=$("mu").checked;mus.volume=mv}}
+$("vol").addEventListener("input",()=>{pushHistSoon();upd()});
+$("musVol").addEventListener("input",()=>{pushHistSoon();upd()});
+$("mu").addEventListener("change",()=>{pushHist();upd()});
+$("musIn").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+if(musUrl)URL.revokeObjectURL(musUrl);
+musUrl=URL.createObjectURL(f);mus.src=musUrl;musFileName=f.name;
+$("musName").textContent="গান: "+f.name;$("musDel").hidden=false;
+initAudio();if(AC&&AC.state==="suspended")AC.resume();
+toast("পেছনের গান যোগ হয়েছে");
+try{const buf=await f.arrayBuffer();
+const ctx=AC||new(window.AudioContext||window.webkitAudioContext)();
+const dec=await ctx.decodeAudioData(buf.slice(0));
+const ch=dec.getChannelData(0),N=72,per=Math.floor(ch.length/N)||1;musPeaks=[];
+for(let i=0;i<N;i++){let m=0;const st=i*per;
+for(let j=0;j<per;j+=Math.max(1,Math.floor(per/60))){const v=Math.abs(ch[st+j]||0);if(v>m)m=v}
+musPeaks.push(Math.min(1,m*1.15))}}catch(err){musPeaks=null}
+drawAudioTrack()};
+$("musDel").onclick=()=>{mus.pause();mus.removeAttribute("src");mus.load();
+if(musUrl)URL.revokeObjectURL(musUrl);musUrl="";musPeaks=null;musFileName="";
+$("musName").textContent="কোনো গান যোগ হয়নি";$("musDel").hidden=true;
+drawAudioTrack();toast("গান সরিয়ে ফেলা হয়েছে")};
+function syncMus(){if(!musUrl)return;
+if(ev.paused){mus.pause();return}
+const off=mus.duration?keptPos(ev.currentTime)%mus.duration:0;
+if(Math.abs(mus.currentTime-off)>1.2)try{mus.currentTime=off}catch(e){}
+mus.playbackRate=1;mus.play().catch(()=>{})}
+/* চালানো */
+$("pl").onclick=()=>{if(!E.dur){toast("আগে ভিডিও বেছে নিন");return}
+if(AC&&AC.state==="suspended")AC.resume();
+if(ev.paused){const i=segAt(ev.currentTime);
+if(i<0||ev.currentTime>=E.segs[E.segs.length-1].e-.1)ev.currentTime=E.segs[0].s;
+ev.play().catch(()=>{})}else ev.pause()};
+ev.addEventListener("play",()=>{$("pl").textContent="থামান";$("edBigPlay").classList.add("hide");syncMus()});
+ev.addEventListener("pause",()=>{$("pl").textContent="চালান";$("edBigPlay").classList.remove("hide");if(!rec)mus.pause()});
+let edLastTap=0;
+function togglePlay(){$("pl").click()}
+ec.addEventListener("click",()=>{const n=Date.now();
+if(n-edLastTap<320){edLastTap=0;togglePlay()}
+else{edLastTap=n;$("edBigPlay").classList.toggle("hide",!ev.paused);
+setTimeout(()=>{if(!ev.paused)$("edBigPlay").classList.add("hide")},900)}});
+$("edBigPlay").onclick=togglePlay;
+function frame(){drawFrame();
+if(E.dur&&!ev.paused&&Date.now()-E.jump>350){
+const i=segAt(ev.currentTime);
+if(i<0&&!ev.ended){const nx=E.segs.find(g=>g.s>ev.currentTime);
+if(nx){E.jump=Date.now();ev.currentTime=nx.s;syncMus()}else{ev.pause();mus.pause();if(rec)finishExp()}}
+else if(i>=0&&ev.currentTime>=E.segs[i].e-.03||ev.ended){
+if(i>=0&&i<E.segs.length-1){E.jump=Date.now();ev.currentTime=E.segs[i+1].s;syncMus()}
+else{ev.pause();mus.pause();if(rec)finishExp()}}}
+if(rec){const pct=Math.min(100,keptPos(ev.currentTime)/Math.max(.1,keptDur())*100);
+$("expBar").style.width=pct+"%";
+$("expRing").style.strokeDashoffset=(163.4*(1-pct/100)).toFixed(1);
+$("expPct").textContent=Math.round(pct)+"%";
+$("prog").textContent="সেভ হচ্ছে… "+Math.round(pct)+"% — অ্যাপ বন্ধ করবেন না।"}
+if(E.dur)drawTlLight();
 requestAnimationFrame(frame)}
-frame();
-$("shotBtn").onclick=()=>{if(!ev.videoWidth){toast("আগে ভিডিও বেছে নিন");return}
-let w=ec.width,h=ec.height;
-if(E.ar){if(w/h>E.ar)w=Math.round(h*E.ar);else h=Math.round(w/E.ar)}
-const c=document.createElement("canvas");c.width=w;c.height=h;const cx=c.getContext("2d");
-const sx=(ec.width-w)/2,sy=(ec.height-h)/2;
-const tmp=document.createElement("canvas");tmp.width=ec.width;tmp.height=ec.height;
-drawFrame(tmp.getContext("2d"),ec.width,ec.height);
-cx.drawImage(tmp,sx,sy,w,h,0,0,w,h);
-c.toBlob(b=>{if(!b){toast("স্ক্রিনশট হয়নি");return}
+let tlTick=0;
+function drawTlLight(){const n=Date.now();if(n-tlTick<120)return;tlTick=n;
+$("edPlay").style.left=(Math.min(ev.currentTime,E.dur||1)/(E.dur||1)*100)+"%";
+$("edTime").textContent=fmtT(ev.currentTime)+" / "+fmtT(E.dur)}
+frame();updUndoBtns();drawAudioTrack();
+/* স্ক্রিনশট */
+function shot(){if(!ev.videoWidth){toast("আগে ভিডিও বেছে নিন");return}
+drawFrame();
+ec.toBlob(b=>{if(!b){toast("স্ক্রিনশট হয়নি");return}
 const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="autoin-screenshot.png";a.click();
-setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("স্ক্রিনশট PNG সেভ হয়েছে")},"image/png")};
-$("exp").onclick=()=>{if(!ev.src){toast("আগে ভিডিও বেছে নিন");return}
-const mt=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));
-if(!mt||!ec.captureStream){toast("এই ব্রাউজারে সেভ চলবে না। Chrome ব্যবহার করুন।");return}
-const stream=ec.captureStream(30),mute=$("mu").checked;ev.muted=mute;
-if(!mute&&ev.captureStream)try{ev.captureStream().getAudioTracks().forEach(t=>stream.addTrack(t))}catch(e){}
-const chunks=[];rec=new MediaRecorder(stream,{mimeType:mt});
-rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
-rec.onstop=()=>{const blob=new Blob(chunks,{type:mt}),a=document.createElement("a");
-a.href=URL.createObjectURL(blob);a.download="autoin-edit.webm";a.click();
+setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("স্ক্রিনশট PNG সেভ হয়েছে")},"image/png")}
+/* এক্সপোর্ট */
+let expChunks=[],expMime="",expExt="webm",expTimer=0;
+chipRow("resChips",[["480p হালকা",480],["720p HD",720]],1,v=>{resCap=v;sizeCanvas();expInfo()});
+function expFormat(){const mimes=["video/mp4;codecs=avc1.640028,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm"];
+const m=mimes.find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||"";
+return m.includes("mp4")?"MP4":"WebM"}
+function expInfo(){if(!E.dur){$("expInfo").textContent="আগে ভিডিও বেছে নিন।";return}
+const secs=keptDur()/Math.max(.1,+$("sp").value);
+const mb=(resCap===480?2.5:5)*secs/8;
+$("expInfo").textContent="ফরম্যাট: "+expFormat()+" · মান: "+resCap+"p · দৈর্ঘ্য প্রায় "+
+secs.toFixed(1)+" সেকেন্ড · আকার প্রায় "+mb.toFixed(1)+" MB · সেভে প্রায় ততটুকুই সময় লাগবে।"}
+function openExpSheet(){if(!E.dur){toast("আগে ভিডিও বেছে নিন");return}
+expInfo();const sh=$("edExpSheet");sh.hidden=false;
+pushLayer("export-sheet",()=>{sh.hidden=true;
+if(rec){expCancel=true;finishExp()}});
+sh.classList.remove("sheet-in");void sh.offsetWidth;sh.classList.add("sheet-in");
+sh.scrollIntoView({behavior:"smooth",block:"nearest"})}
+$("exp").onclick=openExpSheet;$("edExpTop").onclick=openExpSheet;
+$("expClose").onclick=()=>{if(!requestClose("export-sheet"))$("edExpSheet").hidden=true};
+$("expCancel").onclick=()=>{if(rec){expCancel=true;finishExp();toast("রপ্তানি বাতিল হয়েছে")}};
+$("expStart").onclick=()=>{if(!E.dur){toast("আগে ভিডিও বেছে নিন");return}
+const mimes=["video/mp4;codecs=avc1.640028,mp4a.40.2","video/mp4;codecs=avc1,mp4a.40.2","video/mp4",
+"video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
+expMime=mimes.find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||"";
+if(!expMime||!ec.captureStream){toast("এই ব্রাউজারে সেভ চলবে না। Chrome ব্যবহার করুন।");return}
+expExt=expMime.includes("mp4")?"mp4":"webm";
+sizeCanvas();drawFrame();
+const stream=ec.captureStream(30);
+let audioOk=false;
+if(initAudio()&&mixDest){mixDest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));audioOk=true;
+if(AC.state==="suspended")AC.resume()}
+else if(ev.captureStream)try{ev.captureStream().getAudioTracks().forEach(t=>{stream.addTrack(t);audioOk=true})}catch(e){}
+expChunks=[];expCancel=false;rec=new MediaRecorder(stream,{mimeType:expMime,videoBitsPerSecond:resCap===480?2500000:5000000});
+rec.ondataavailable=e=>e.data.size&&expChunks.push(e.data);
+rec.onstop=()=>{if(expCancel){expCancel=false;return}
+const blob=new Blob(expChunks,{type:expMime}),a=document.createElement("a");
+a.href=URL.createObjectURL(blob);a.download=($("edProj").value.trim()||"autoin-edit")+"."+expExt;a.click();
 setTimeout(()=>URL.revokeObjectURL(a.href),6000);
-rec=null;$("exp").disabled=false;$("expBarWrap").hidden=true;$("prog").textContent="";upd();
-toast("ভিডিও সেভ হয়েছে (WebM)")};
-$("exp").disabled=true;$("expBarWrap").hidden=false;$("expBar").style.width="0%";
+toast("ভিডিও সেভ হয়েছে ("+expExt.toUpperCase()+(audioOk?"":" · শব্দ ছাড়া")+")")};
+$("exp").disabled=true;$("expStart").disabled=true;$("expBarWrap").hidden=false;$("expRingWrap").hidden=false;$("expSheetBtns").hidden=true;$("expBar").style.width="0%";$("expRing").style.strokeDashoffset="163.4";$("expPct").textContent="0%";
 $("prog").textContent="সেভ হচ্ছে… রিয়েল-টাইমে চলবে, অ্যাপ বন্ধ করবেন না।";
-ev.pause();ev.currentTime=+$("st").value;
-ev.onseeked=()=>{ev.onseeked=null;rec.start(250);ev.play()}};
+ev.pause();mus.pause();ev.currentTime=E.segs[0].s;
+const begin=()=>{ev.removeEventListener("seeked",begin);
+rec.start(250);ev.play().catch(()=>{});syncMus();
+clearTimeout(expTimer);
+expTimer=setTimeout(()=>{if(rec)finishExp()},keptDur()/Math.max(.1,+$("sp").value)*1000+15000)};
+ev.addEventListener("seeked",begin);
+setTimeout(()=>{if(rec&&rec.state==="inactive")begin()},900)};
+function finishExp(){if(!rec)return;const r=rec;rec=null;clearTimeout(expTimer);
+ev.pause();mus.pause();
+try{r.stop()}catch(e){}
+$("exp").disabled=false;$("expStart").disabled=false;$("expBarWrap").hidden=true;$("expRingWrap").hidden=true;$("expSheetBtns").hidden=false;$("prog").textContent="";upd()}
 
 /* লেখা: শিরোনাম থেকে অফলাইন খসড়া */
 const TEMPLATES=[
@@ -783,7 +1309,7 @@ $("pText").value=$("draft").value;go("pub");toast("লেখা প্রকা�
 /* ইনস্টল ও শুরু */
 let dp;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("inst").hidden=false});
 $("inst").onclick=async()=>{if(dp){dp.prompt();dp=null;$("inst").hidden=true}};
-drawVids();drawMyBooks();saveDraft();go("home");
+drawVids();drawMyBooks();saveDraft();showTab("home");
 </script>
 </body>
 </html>
