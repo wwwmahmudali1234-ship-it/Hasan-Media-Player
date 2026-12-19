@@ -1,4 +1,4 @@
-var C = "autoin-v11";
+var C = "autoin-v12";
 var A = ["./", "index.html", "manifest.json", "logo.png", "icon-192.png",
   "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png",
   "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",

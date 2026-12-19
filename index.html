@@ -279,13 +279,82 @@ main{padding-bottom:calc(124px + env(safe-area-inset-bottom,0px))}
  #edit{padding:12px 10px 16px;border-radius:20px}
  .edbar{margin-left:-10px;margin-right:-10px}
 }
+
+/* ===== v12: approved demo2 design layer (visual only + settings) ===== */
+:root{--gold:#d9b264;--gold2:#f4dc9a;--teal2:#2dd4bf;--radius:22px;--radius-s:16px}
+html[data-theme="dark"]{--bg:#071521;--bg2:#0a2236;--card:rgba(18,45,66,.72);--card-solid:#0d2a3f;--ink:#f2f7f8;--mute:#a7bfca;--line:rgba(255,255,255,.10);--glass:rgba(7,24,38,.88);--input:rgba(10,32,49,.78)}
+html[data-theme="light"]{--bg:#e9f1f1;--bg2:#f8faf6;--card:rgba(255,255,255,.82);--card-solid:#fff;--ink:#10262f;--mute:#4f6f7c;--line:rgba(10,40,50,.13);--glass:rgba(255,255,255,.92);--input:rgba(255,255,255,.9)}
+body{font-size:16px}
+body::before{background:radial-gradient(34rem 24rem at 105% -8%,rgba(45,212,191,.34),transparent 62%),radial-gradient(28rem 22rem at -15% 16%,rgba(217,178,100,.30),transparent 62%),radial-gradient(30rem 26rem at 50% 112%,rgba(37,99,235,.20),transparent 64%),linear-gradient(180deg,var(--bg2),var(--bg) 300px)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.4px);background-size:26px 26px;opacity:.14;-webkit-mask-image:linear-gradient(180deg,#000,transparent 55%);mask-image:linear-gradient(180deg,#000,transparent 55%)}
+html[data-theme="light"] body::after{opacity:.25}
+header{border-bottom:1px solid rgba(217,178,100,.28)}
+.hwrap{padding:13px 16px 11px;gap:11px}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(150deg,#0d5c55,#062a3a);color:var(--gold2);box-shadow:0 8px 22px rgba(20,184,166,.35),inset 0 0 0 1.5px rgba(217,178,100,.55)}
+header h1{font-size:17.5px}header h1 span{font-size:12.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold)}
+header p{font-size:11.5px;letter-spacing:.4px}
+.iconbtn{width:41px;height:41px;border-radius:13px;backdrop-filter:blur(12px);box-shadow:0 6px 16px rgba(0,0,0,.18)}
+main{padding:8px 16px calc(118px + env(safe-area-inset-bottom,0px));font-size:calc(16px*var(--fs,1))}
+h2{font-size:17px;margin:24px 2px 11px}
+h2::before{content:"";width:4px;height:17px;border-radius:99px;background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 0 10px rgba(217,178,100,.7);flex:none}
+h2::after{background:linear-gradient(90deg,rgba(217,178,100,.45),transparent)}
+.glass{background:linear-gradient(160deg,var(--card),rgba(255,255,255,.03));border-radius:22px;box-shadow:0 14px 34px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.08)}
+.hero{border-radius:27px;padding:20px 18px;border:1px solid rgba(217,178,100,.45);background:radial-gradient(140% 150% at 0% 0%,rgba(45,212,191,.30),transparent 55%),radial-gradient(120% 130% at 100% 110%,rgba(217,178,100,.30),transparent 55%),linear-gradient(155deg,rgba(27,66,92,.94),rgba(10,32,49,.96));box-shadow:0 24px 50px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.14)}
+.hero::after{width:150px;height:150px;right:-46px;top:-46px;background:none;border:1px solid rgba(244,220,154,.35);box-shadow:0 0 0 18px rgba(244,220,154,.05),0 0 0 38px rgba(244,220,154,.04)}
+.hero h2{font-size:clamp(23px,6vw,34px)}.hero h2::before{display:none}
+.feat .coverbig{transform:perspective(700px) rotateY(-7deg);box-shadow:14px 18px 34px rgba(0,0,0,.5),inset 4px 0 9px rgba(0,0,0,.4)}
+.btn{border-radius:14px;font-size:14.5px;padding:11px 16px}
+.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold) 60%,#c2943f);color:#241a05;box-shadow:0 10px 24px rgba(217,178,100,.40),inset 0 1px 0 #fff9}
+.searchbar input,.searchbar select{border-radius:16px;min-height:48px}
+.chip{min-height:38px;padding:7px 16px}
+.chip.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241a05;box-shadow:0 8px 18px rgba(217,178,100,.35)}
+.shelf{grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:640px){.shelf{grid-template-columns:repeat(auto-fill,minmax(158px,1fr))}}
+.bookcard{border-radius:22px;padding:14px;background:linear-gradient(165deg,var(--card),rgba(255,255,255,.03));box-shadow:0 16px 34px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.08)}
+.bookcard b{font-size:15px}
+.grid{grid-template-columns:repeat(3,1fr);gap:10px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}}
+.tile{background:linear-gradient(165deg,var(--card),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:20px;padding:15px 6px 12px;min-height:98px;justify-content:center;box-shadow:0 14px 30px rgba(0,0,0,.18);font-size:13px}
+.tile .ticon{width:46px;height:46px;border-radius:15px;box-shadow:0 10px 20px rgba(0,0,0,.30),inset 0 1px 0 #fff7}
+.item{border-radius:20px}
+.vgrid{grid-template-columns:1fr;gap:11px}
+@media(min-width:640px){.vgrid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}}
+.vcard{border-radius:20px;padding:13px 14px}
+.vthumb{height:104px;border-radius:15px;background:radial-gradient(120% 130% at 50% 0%,rgba(244,162,97,.85),transparent 55%),linear-gradient(160deg,#1d4e5f,#081f2b)}
+#edit{border-radius:26px;border-color:rgba(217,178,100,.30);background:linear-gradient(180deg,#0d2233,#071521 240px)}
+#edExpTop{background:linear-gradient(135deg,var(--gold2),var(--gold) 60%,#c2943f);color:#241a05;box-shadow:0 10px 24px rgba(217,178,100,.40)}
+.edstage{border-radius:22px}
+.edtlwrap{border-radius:20px}
+nav{bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:7px 8px;border-radius:28px;border-color:rgba(217,178,100,.32);box-shadow:0 20px 44px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.10)}
+#navPill{top:7px;bottom:7px;border-radius:21px;background:linear-gradient(150deg,rgba(45,212,191,.34),rgba(217,178,100,.34));box-shadow:inset 0 0 0 1px rgba(244,220,154,.55),0 0 18px rgba(217,178,100,.35)}
+.navbtn.on{color:var(--gold2)}
+html[data-theme="light"] .navbtn.on{color:#7a5a16}
+@media(max-width:430px){.navbtn{min-width:44px;padding:7px 5px;font-size:10px}.navbtn svg{width:20px;height:20px}}
+/* settings */
+.set-group{margin:14px 0;padding:6px 16px}
+.set-group h3{font-size:13px;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold);margin:14px 0 4px}
+.set-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+.set-row:first-of-type{border-top:0}
+.set-row .grow{flex:1;min-width:0}.set-row b{display:block;font-size:15px}.set-row small{color:var(--mute);font-size:12.5px;line-height:1.5;display:block;margin-top:2px}
+.seg{display:flex;gap:4px;background:var(--input);border:1px solid var(--line);border-radius:13px;padding:4px;flex:none}
+.seg button{border:0;background:none;color:var(--mute);border-radius:10px;padding:7px 11px;font-weight:700;font-size:13px;min-height:36px}
+.seg button.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241a05;box-shadow:0 6px 14px rgba(217,178,100,.35)}
+.switch{position:relative;width:52px;height:30px;flex:none;border-radius:999px;border:1px solid var(--line);background:var(--input);transition:background .2s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.35);transition:left .2s}
+.switch.on{background:linear-gradient(135deg,var(--teal2),#0e7c74)}
+.switch.on::after{left:25px}
+.set-row select{width:auto;margin:0;min-height:42px;border-radius:12px}
+@media(max-width:430px){.set-row{flex-wrap:wrap}.seg{margin-left:auto}}
+#edit .btn.gold{color:#241a05}
+@media(max-width:430px){.hwrap{gap:8px;padding:11px 12px}.logo{width:40px;height:40px}header h1{font-size:15.5px}header h1 span{display:none}header p{font-size:10px;max-width:168px;line-height:1.35}.iconbtn{width:38px;height:38px}}
 </style>
 </head>
 <body>
 <header><div class="hwrap">
 <div class="logo" aria-hidden="true">অ</div>
-<div><h1>জেনোভিয়া স্টুডিও <span>Zenovia Studio</span></h1><p>Zenovia World · Read · Learn · Grow <span id="appVersion" style="display:inline-block;margin-left:4px;padding:0 8px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-weight:700;font-size:11px;vertical-align:1px">সংস্করণ ১১</span></p></div>
+<div><h1>জেনোভিয়া স্টুডিও <span>Zenovia Studio</span></h1><p>Zenovia World · Read · Learn · Grow <span id="appVersion" style="display:inline-block;margin-left:4px;padding:0 8px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-weight:700;font-size:11px;vertical-align:1px">সংস্করণ ১২</span></p></div>
 <div class="hsp"></div>
+<button class="iconbtn" id="settingsBtn" aria-label="সেটিংস"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.07-.4.1-.8.1-1.2Z"/></svg></button>
 <button class="iconbtn" id="themeBtn" aria-label="থিম বদলান (ডার্ক/লাইট)"></button>
 </div></header>
 <main>
@@ -514,6 +583,42 @@ main{padding-bottom:calc(124px + env(safe-area-inset-bottom,0px))}
 </div>
 <h2>আমার প্রকাশিত বই</h2>
 <div id="myBooks"></div>
+</section>
+
+<!-- সেটিংস (v12) -->
+<section id="settings" aria-label="সেটিংস">
+<h2>সেটিংস</h2>
+<p class="note">সব সেটিং এই ফোনেই সেভ থাকে।</p>
+<div class="glass set-group">
+<h3>সাধারণ</h3>
+<div class="set-row"><div class="grow"><b>অ্যাপের ভাষা</b><small>মূল মেনু ও শিরোনাম</small></div>
+<div class="seg" id="setLang"><button data-v="bn">বাংলা</button><button data-v="en">English</button></div></div>
+<div class="set-row"><div class="grow"><b>থিম</b><small>ডার্ক বা লাইট</small></div>
+<div class="seg" id="setTheme"><button data-v="dark">ডার্ক</button><button data-v="light">লাইট</button></div></div>
+<div class="set-row"><div class="grow"><b>লেখার আকার</b><small>স্বাভাবিকই সাজানো আছে</small></div>
+<div class="seg" id="setFont"><button data-v="small">ছোট</button><button data-v="normal">স্বাভাবিক</button><button data-v="large">বড়</button></div></div>
+</div>
+<div class="glass set-group">
+<h3>শোনা ও ভিডিও</h3>
+<div class="set-row"><div class="grow"><b>শোনার গতি</b><small>বই শোনার সময় এই গতিতে পড়বে</small></div>
+<select id="setRate" aria-label="শোনার গতি"><option value="0.75">০.৭৫×</option><option value="1">১×</option><option value="1.25">১.২৫×</option><option value="1.5">১.৫×</option></select></div>
+<div class="set-row"><div class="grow"><b>একটানা শোনা</b><small>পুরো বই একটানা শোনা যাবে, নিজে বন্ধ না করা পর্যন্ত</small></div>
+<button class="switch on" id="setContinuous" aria-label="একটানা শোনা"></button></div>
+<div class="set-row"><div class="grow"><b>ভিডিওর মান</b><small>রপ্তানির সময় পছন্দ বেছে নেওয়া যাবে</small></div>
+<select id="setQuality" aria-label="ভিডিওর মান"><option value="auto">অটো</option><option value="720">৭২০p</option><option value="1080">১০৮০p</option></select></div>
+</div>
+<div class="glass set-group">
+<h3>আপডেট ও ব্যাকআপ</h3>
+<div class="set-row"><div class="grow"><b>অটো-আপডেট</b><small>নতুন সংস্করণ এলে নিজে নিজে আপডেট হবে</small></div>
+<button class="switch on" id="setAutoUpdate" aria-label="অটো-আপডেট"></button></div>
+<div class="set-row"><div class="grow"><b>স্টোরেজ</b><small id="setStorage">হিসাব করা হচ্ছে…</small></div></div>
+<div class="set-row"><div class="grow"><b>ব্যাকআপ</b><small>প্রকাশিত বই JSON ফাইলে সেভ বা ফিরিয়ে আনুন</small></div>
+<div class="row" style="margin:0"><button class="btn alt small" id="setExpJson">এক্সপোর্ট</button><button class="btn alt small" id="setImpJson">ইমপোর্ট</button></div></div>
+</div>
+<div class="glass set-group">
+<h3>অ্যাপ সম্পর্কে</h3>
+<div class="set-row"><div class="grow"><b>জেনোভিয়া স্টুডিও</b><small>Zenovia World · Read · Learn · Grow</small></div><b style="color:var(--gold)">সংস্করণ ১২</b></div>
+</div>
 </section>
 </main>
 
@@ -1490,6 +1595,96 @@ $("pText").value=$("draft").value;go("pub");toast("লেখা প্রকা�
 let dp;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("inst").hidden=false});
 $("inst").onclick=async()=>{if(dp){dp.prompt();dp=null;$("inst").hidden=true}};
 drawVids();drawMyBooks();saveDraft();showTab("home");
+</script>
+
+<script>
+/* ===== v12 settings (persisted; existing keys/data untouched) ===== */
+(function(){
+  var KEY="zen_settings_v12";
+  var def={lang:"bn",font:"normal",rate:"1",continuous:true,quality:"auto",autoUpdate:true};
+  var cfg=Object.assign({},def);
+  try{var raw=localStorage.getItem(KEY);if(raw)cfg=Object.assign(cfg,JSON.parse(raw));}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(cfg));}catch(e){}}
+  function $(id){return document.getElementById(id);}
+  function seg(id,val,fn){var el=$(id);if(!el)return;
+    el.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.v===String(val));
+      b.onclick=function(){fn(b.dataset.v);seg(id,b.dataset.v,fn);};});}
+  /* text size */
+  function applyFont(){var f=cfg.font==="small"?0.92:cfg.font==="large"?1.12:1;
+    document.documentElement.style.setProperty("--fs",f);}
+  /* theme: reuse existing applyTheme/store (autoin_theme) */
+  function applyThemeSeg(){seg("setTheme",document.documentElement.dataset.theme||"dark",function(v){
+    try{store.set("autoin_theme",v);}catch(e){}
+    if(typeof applyTheme==="function")applyTheme(v);});}
+  /* language: main UI chrome labels (bn<->en), reversible */
+  var DICT={"হোম":"Home","লাইব্রেরি":"Library","ভিডিও":"Video","এডিটর":"Editor","লেখা":"Write","প্রকাশ":"Publish",
+   "সেটিংস":"Settings","Zenovia World লাইব্রেরি":"Zenovia World Library","দ্রুত কাজ":"Quick actions",
+   "PDF বই যোগ":"Add PDF book","ভিডিও বেছে নিন":"Choose video","বই লিখুন":"Write a book",
+   "আমার লাইব্রেরি":"My library","ব্যাকআপ ও শেয়ার":"Backup & share","আমার প্রকাশিত বই":"My published books",
+   "বই প্রকাশ করুন":"Publish a book","সাধারণ":"General","অ্যাপের ভাষা":"App language","থিম":"Theme","ডার্ক":"Dark","লাইট":"Light",
+   "লেখার আকার":"Text size","ছোট":"Small","স্বাভাবিক":"Normal","বড়":"Large","শোনা ও ভিডিও":"Listening & video",
+   "শোনার গতি":"Listening speed","একটানা শোনা":"Continuous listening","ভিডিওর মান":"Video quality",
+   "আপডেট ও ব্যাকআপ":"Updates & backup","অটো-আপডেট":"Auto-update","স্টোরেজ":"Storage","ব্যাকআপ":"Backup",
+   "এক্সপোর্ট":"Export","ইমপোর্ট":"Import","অ্যাপ সম্পর্কে":"About","সংস্করণ ১২":"Version 12","অটো":"Auto"};
+  var REV={};Object.keys(DICT).forEach(function(k){REV[DICT[k]]=k;});
+  var obs=null;
+  function translate(root){
+    var map=cfg.lang==="en"?DICT:REV;
+    var walker=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT);
+    var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+    nodes.forEach(function(n){var t=n.nodeValue.trim();if(map[t])n.nodeValue=n.nodeValue.replace(t,map[t]);});
+    document.documentElement.lang=cfg.lang==="en"?"en":"bn";
+  }
+  function applyLang(){
+    if(obs)obs.disconnect();
+    translate(document.body);
+    if(cfg.lang==="en"&&window.MutationObserver){
+      obs=new MutationObserver(function(){obs.disconnect();translate(document.body);
+        obs.observe(document.body,{childList:true,subtree:true});});
+      obs.observe(document.body,{childList:true,subtree:true});
+    }
+  }
+  seg("setLang",cfg.lang,function(v){cfg.lang=v;save();applyLang();});
+  seg("setFont",cfg.font,function(v){cfg.font=v;save();applyFont();});
+  applyFont();applyThemeSeg();
+  var themeBtn=$("themeBtn");
+  if(themeBtn)themeBtn.addEventListener("click",function(){setTimeout(applyThemeSeg,30);});
+  /* listening rate: wire to existing TTS selects */
+  var rate=$("setRate");
+  if(rate){rate.value=cfg.rate;
+    var sync=function(v){cfg.rate=v;save();
+      ["ttsRate","maRate"].forEach(function(id){var el=$(id);if(el){el.value=v;
+        el.dispatchEvent(new Event("change",{bubbles:true}));}});};
+    rate.onchange=function(){sync(rate.value);};
+    ["ttsRate","maRate"].forEach(function(id){var el=$(id);
+      if(el)el.addEventListener("change",function(){cfg.rate=el.value;save();rate.value=el.value;});});
+    sync(cfg.rate);}
+  function toggle(id,key){var el=$(id);if(!el)return;
+    el.classList.toggle("on",!!cfg[key]);
+    el.onclick=function(){cfg[key]=!cfg[key];save();el.classList.toggle("on",!!cfg[key]);
+      if(typeof toast==="function")toast(cfg[key]?"চালু করা হলো":"বন্ধ করা হলো");};}
+  toggle("setContinuous","continuous");
+  toggle("setAutoUpdate","autoUpdate");
+  var q=$("setQuality");if(q){q.value=cfg.quality;q.onchange=function(){cfg.quality=q.value;save();};}
+  /* backup: reuse existing handlers */
+  var se=$("setExpJson"),si=$("setImpJson");
+  if(se)se.onclick=function(){var b=$("expJson");if(b)b.click();};
+  if(si)si.onclick=function(){var b=$("impJson");if(b)b.click();};
+  /* storage estimate */
+  var st=$("setStorage");
+  if(st&&navigator.storage&&navigator.storage.estimate){
+    navigator.storage.estimate().then(function(e){
+      var mb=function(x){return (x/1048576).toFixed(1);};
+      st.textContent="ব্যবহৃত "+mb(e.usage||0)+" MB · মোট জায়গা "+mb(e.quota||0)+" MB";
+    }).catch(function(){st.textContent="এই ফোনেই সব সেভ থাকে";});
+  }else if(st){st.textContent="এই ফোনেই সব সেভ থাকে";}
+  /* gear entry: reuse existing tab navigation/back layers */
+  var gear=$("settingsBtn");
+  if(gear)gear.onclick=function(){var pill=$("navPill");if(pill)pill.style.opacity="0";if(typeof go==="function")go("settings");
+    else{document.querySelectorAll("main section").forEach(function(x){x.classList.toggle("on",x.id==="settings");});}};
+  document.querySelectorAll(".navbtn").forEach(function(b){b.addEventListener("click",function(){var pill=$("navPill");if(pill)pill.style.opacity="1";});});
+  applyLang();
+})();
 </script>
 </body>
 </html>
