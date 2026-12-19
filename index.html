@@ -131,6 +131,27 @@ nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(sa
 #cv{background:#fff;box-shadow:var(--shadow);max-width:none;border-radius:6px}
 #txt{max-width:680px;margin:auto;text-align:left;white-space:pre-wrap;line-height:1.95;padding:12px 6px 40px;font-size:19px;color:#e9f0ec}
 #reader[data-rtheme="light"] #txt{color:#22302a}#reader[data-rtheme="sepia"] #txt{color:#43331d}
+#txt .para{margin:0 0 1em;border-radius:12px;padding:2px 8px;transition:background .3s}
+#txt .para.head{font-weight:800;font-size:1.15em}
+#txt .para.speaking{background:rgba(20,184,166,.24);box-shadow:inset 3px 0 0 var(--teal2)}
+#ttsBar{display:flex;gap:6px;align-items:center;padding:8px 10px;background:rgba(6,24,27,.92);color:#fff;flex-wrap:wrap}
+#ttsBar button{background:rgba(255,255,255,.13);color:#fff;border:0;border-radius:10px;padding:8px 13px;font-weight:700;font-size:14px}
+#ttsBar button:disabled{opacity:.45}
+#ttsPlay{background:linear-gradient(135deg,var(--teal2),var(--teal))}
+#ttsBar select{width:auto;margin:0;padding:7px;background:rgba(255,255,255,.13);color:#fff;border:0;font-size:13.5px}
+#ttsStatus{font-size:12.5px;opacity:.85;flex:1;min-width:90px}
+#miniAudio{position:fixed;left:10px;right:10px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:35;display:none;background:rgba(6,24,27,.96);color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:10px 12px;box-shadow:var(--shadow)}
+#miniAudio.on{display:block}
+#miniAudio .maTop{display:flex;gap:8px;align-items:center}
+#miniAudio b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14.5px}
+#miniAudio button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:11px;padding:8px 12px;font-weight:800;font-size:14px}
+#maToggle{background:linear-gradient(135deg,var(--teal2),var(--teal))!important;min-width:52px}
+#miniAudio select{width:auto;margin:0;padding:7px;background:rgba(255,255,255,.14);color:#fff;border:0;font-size:13px}
+#maProg{height:5px;background:rgba(255,255,255,.18);border-radius:99px;margin:9px 0 6px;overflow:hidden}
+#maProg i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal2),var(--gold2));transition:width .3s}
+#maMeta{display:flex;gap:8px;align-items:center;font-size:12.5px;opacity:.92;flex-wrap:wrap}
+#maMeta span{flex:1;min-width:120px}
+body.audioOn main{padding-bottom:190px}
 #readerExtra{max-width:680px;margin:auto;text-align:left;padding:0 6px 50px;color:inherit}
 #reader[data-rtheme="dark"] #readerExtra{color:#dfe9e4}
 .comment{border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin:9px 0;background:var(--card)}
@@ -514,6 +535,17 @@ main{padding-bottom:calc(124px + env(safe-area-inset-bottom,0px))}
 <button id="rn" aria-label="পরের পৃষ্ঠা">▶</button>
 </div>
 <div id="readProg"><i></i></div>
+<div id="ttsBar" aria-label="অডিও শুনুন">
+<button id="ttsPlay" aria-label="শুনুন">▶ শুনুন</button>
+<button id="ttsPause" aria-label="থামান" disabled>থামান</button>
+<button id="ttsStop" aria-label="বন্ধ করুন" disabled>বন্ধ</button>
+<label for="ttsRate" style="font-size:13px;font-weight:700">গতি</label>
+<select id="ttsRate" aria-label="শোনার গতি"><option value="0.75">০.৭৫×</option><option value="1" selected>১×</option><option value="1.25">১.২৫×</option><option value="1.5">১.৫×</option></select>
+<button id="ttsRestart" aria-label="শুরু থেকে শুনুন">শুরু থেকে</button>
+<label for="ttsSleep" style="font-size:13px;font-weight:700">ঘুম</label>
+<select id="ttsSleep" aria-label="ঘুমের টাইমার"><option value="0">বন্ধ</option><option value="15">১৫ মি.</option><option value="30">৩০ মি.</option><option value="60">৬০ মি.</option></select>
+<span id="ttsStatus" role="status">পুরো বই একটানা শুনতে শুনুন চাপুন</span>
+</div>
 <div id="stage"><canvas id="cv"></canvas><div id="txt"></div><div id="readerExtra"></div></div>
 </div>
 
@@ -532,6 +564,14 @@ main{padding-bottom:calc(124px + env(safe-area-inset-bottom,0px))}
 <button id="pFull" aria-label="ফুলস্ক্রিন">ফুলস্ক্রিন</button>
 </div>
 <p class="note" style="color:#cfe0da;padding:0 14px 10px;margin:0;background:rgba(8,20,22,.94)">দুইবার ট্যাপ: ১০ সেকেন্ড আগে/পরে · ডানদিকে উপরে-নিচে সোয়াইপ: শব্দ · বামদিকে: উজ্জ্বলতা</p>
+</div>
+<div id="miniAudio" aria-label="বইয়ের অডিও প্লেয়ার">
+<div class="maTop"><button id="maToggle" aria-label="চালান বা থামান">❚❚</button><b id="maTitle">বই</b>
+<select id="maRate" aria-label="শোনার গতি"><option value="0.75">০.৭৫×</option><option value="1">১×</option><option value="1.25">১.২৫×</option><option value="1.5">১.৫×</option></select>
+<button id="maStop" aria-label="অডিও বন্ধ করুন">বন্ধ</button></div>
+<div id="maProg"><i></i></div>
+<div id="maMeta"><span id="maStatus" role="status"></span>
+<label for="maSleep">ঘুম</label><select id="maSleep" aria-label="ঘুমের টাইমার"><option value="0">বন্ধ</option><option value="15">১৫ মি.</option><option value="30">৩০ মি.</option><option value="60">৬০ মি.</option></select></div>
 </div>
 <div id="toast" role="status"></div>
 
@@ -762,12 +802,14 @@ $("cv").style.display="none";$("txt").style.display="block";$("rp").hidden=$("rn
 const chs=chaptersOf(text);cur.chapters=chs;
 const sel=$("rChapter");sel.hidden=chs.length<2;
 sel.innerHTML=chs.map((c,i)=>'<option value="'+i+'">'+esc(c.title)+"</option>").join("");
-$("txt").textContent=chs.map(c=>(chs.length>1?c.title+"\n\n":"")+c.body).join("\n\n");
+$("txt").innerHTML=chs.map(c=>(chs.length>1?'<p class="para head">'+esc(c.title)+"</p>":"")+
+c.body.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).map(x=>'<p class="para">'+esc(x).replace(/\n/g,"<br>")+"</p>").join("")).join("");
+cur.paras=[...$("txt").querySelectorAll(".para")];
 $("txt").style.fontSize=fs+"px";$("rinfo").textContent=book.title;
 const prog=store.get("zen_progress",{})[id];
 requestAnimationFrame(()=>{$("stage").scrollTop=prog&&prog.scroll?prog.scroll:0;updateReadProg()});
 renderReaderExtra();
-}}
+}if(typeof ttsUI==="function")ttsUI()}
 $("rChapter").onchange=e=>{const chs=cur&&cur.chapters;if(!chs)return;
 const idx=+$("rChapter").value,full=$("txt").textContent;
 let pos=0;for(let i=0;i<idx;i++)pos+=chs[i].title.length+2+chs[i].body.length+2;
@@ -824,7 +866,128 @@ $("cAdd").onclick=()=>{const t=$("cText").value.trim();if(!t){toast("মন্�
 const all=store.get("zen_comments",{});all[cur.id]=all[cur.id]||[];
 all[cur.id].push({name:$("cName").value.trim()||"পাঠক",text:t,date:Date.now()});
 store.set("zen_comments",all);toast("মন্তব্য যোগ হয়েছে");renderReaderExtra()}}
-function closeBook(){$("reader").classList.remove("on");if(pdf){pdf.destroy();pdf=null}cur=null;drawBooks();drawHome()}
+
+/* অডিও শোনা (TTS) — পুরো বই একটানা প্লেয়ার */
+let tts={on:false,paused:false,chunks:[],i:0,gen:0,pdfMode:false,warned:false,book:null,pdfDoc:null,page:1,totalPages:0,emptyPages:0,sleepH:null,wake:null,keepH:null};
+function audioPos(){return store.get("autoin_audio_pos",{})}
+function saveAudioPos(){if(!tts.book)return;const all=audioPos();
+const pct=tts.pdfMode?(tts.totalPages?Math.round(tts.page/tts.totalPages*100):0):(tts.chunks.length?Math.round(tts.i/tts.chunks.length*100):0);
+all[tts.book.id]={kind:tts.pdfMode?"pdf":"text",page:tts.page,chunk:tts.i,total:tts.pdfMode?tts.totalPages:tts.chunks.length,percent:pct,title:tts.book.title,updated:Date.now()};
+store.set("autoin_audio_pos",all)}
+function clearAudioPos(id){const all=audioPos();delete all[id];store.set("autoin_audio_pos",all)}
+function savedFor(id){const p=audioPos()[id];return p&&p.percent>0&&p.percent<98?p:null}
+function curChapterTitle(){const c=tts.chunks[tts.i];return c&&c.chapter?c.chapter:""}
+function audioPct(){if(tts.pdfMode)return tts.totalPages?Math.min(100,tts.page/tts.totalPages*100):0;
+return tts.chunks.length?Math.min(100,tts.i/tts.chunks.length*100):0}
+function audioMeta(){const pct=Math.round(audioPct());
+if(tts.pdfMode)return "পৃষ্ঠা "+tts.page+" / "+tts.totalPages+" · "+pct+"%";
+const ch=curChapterTitle();return (ch?ch+" · ":"")+(tts.i+1)+" / "+tts.chunks.length+" · "+pct+"%"}
+function ttsUI(){const on=tts.on,same=on&&cur&&tts.book&&cur.id===tts.book.id;
+$("ttsPlay").disabled=same;$("ttsPause").disabled=!same;$("ttsStop").disabled=!same;
+$("ttsPause").textContent=tts.paused?"চালান":"থামান";
+const sv=cur?savedFor(cur.id):null;
+$("ttsPlay").textContent=sv&&!same?"▶ আবার শুনুন ("+sv.percent+"%)":"▶ শুনুন";
+if(same)$("ttsStatus").textContent=(tts.paused?"থামানো আছে · ":"পুরো বই শোনা হচ্ছে · ")+audioMeta();
+else if(on)$("ttsStatus").textContent="অন্য বইয়ের অডিও চলছে — শুনুন চাপলে এই বই শুরু হবে";
+else if(sv)$("ttsStatus").textContent="আগের জায়গা ("+sv.percent+"%) থেকে শুনতে আবার শুনুন চাপুন · স্ক্রিন বন্ধ/ব্যাকগ্রাউন্ডে ব্রাউজার অডিও থামাতে পারে";
+else $("ttsStatus").textContent="পুরো বই একটানা শুনতে শুনুন চাপুন · স্ক্রিন বন্ধ/ব্যাকগ্রাউন্ডে ব্রাউজার অডিও থামাতে পারে";
+const mini=$("miniAudio");mini.classList.toggle("on",on);document.body.classList.toggle("audioOn",on);
+if(on){$("maTitle").textContent=tts.book?tts.book.title:"বই";
+$("maToggle").textContent=tts.paused?"▶":"❚❚";
+$("maStatus").textContent=(tts.paused?"থামানো · ":"শোনা হচ্ছে · ")+audioMeta();
+$("maProg").firstElementChild.style.width=audioPct()+"%"}}
+function setRate(v){store.set("autoin_tts_rate",+v);$("ttsRate").value=String(v);$("maRate").value=String(v);
+if(tts.on&&!tts.paused)toast("গতি পরের বাক্য থেকে বদলাবে")}
+$("ttsRate").value=String(store.get("autoin_tts_rate",1));if(!$("ttsRate").value)$("ttsRate").value="1";
+$("maRate").value=$("ttsRate").value;
+$("ttsRate").onchange=e=>setRate(e.target.value);$("maRate").onchange=e=>setRate(e.target.value);
+function setSleep(min){clearTimeout(tts.sleepH);tts.sleepH=null;
+$("ttsSleep").value=String(min);$("maSleep").value=String(min);
+if(min>0){tts.sleepH=setTimeout(()=>{stopTTS();toast("ঘুমের টাইমারে অডিও বন্ধ হয়েছে")},min*60000);
+toast(min+" মিনিট পর অডিও বন্ধ হবে")}}
+$("ttsSleep").onchange=e=>setSleep(+e.target.value);$("maSleep").onchange=e=>setSleep(+e.target.value);
+async function wakeOn(){try{if(navigator.wakeLock&&!tts.wake)tts.wake=await navigator.wakeLock.request("screen")}catch(e){}}
+function wakeOff(){try{if(tts.wake)tts.wake.release()}catch(e){}tts.wake=null}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&tts.on&&!tts.paused)wakeOn()});
+function bnVoice(){try{const vs=speechSynthesis.getVoices()||[];
+return vs.find(v=>/^bn[-_]/i.test(v.lang))||vs.find(v=>/^bn$/i.test(v.lang))||null}catch(e){return null}}
+function splitSentences(text){const out=[];
+String(text||"").replace(/\s+/g," ").split(/(?<=[।.!?…])\s+/).forEach(part=>{
+let t=part.trim();while(t.length>180){let cut=t.lastIndexOf(" ",180);if(cut<60)cut=180;
+out.push(t.slice(0,cut).trim());t=t.slice(cut).trim()}if(t)out.push(t)});
+return out.filter(Boolean)}
+function clearSpeakMark(){$$("#txt .para.speaking").forEach(el=>el.classList.remove("speaking"))}
+function stopTTS(finished){saveAudioPos();tts.gen++;tts.on=false;tts.paused=false;
+clearTimeout(tts.sleepH);tts.sleepH=null;clearInterval(tts.keepH);tts.keepH=null;wakeOff();
+try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
+if(tts.pdfDoc&&tts.pdfDoc!==pdf){try{tts.pdfDoc.destroy()}catch(e){}}
+tts.pdfDoc=null;tts.chunks=[];tts.i=0;tts.pdfMode=false;tts.book=null;
+clearSpeakMark();if($("ttsPlay"))ttsUI()}
+function speakNext(gen){if(gen!==tts.gen||!tts.on)return;
+if(tts.i>=tts.chunks.length){
+if(tts.pdfMode&&tts.pdfDoc&&tts.page<tts.totalPages){tts.page++;saveAudioPos();syncReaderPage();
+setTimeout(()=>{if(gen===tts.gen&&tts.on)speakPdf(gen)},350);return}
+const id=tts.book&&tts.book.id;stopTTS(true);if(id)clearAudioPos(id);toast("বই শোনা শেষ হয়েছে");return}
+const chunk=tts.chunks[tts.i];clearSpeakMark();
+if(!tts.pdfMode&&cur&&tts.book&&cur.id===tts.book.id&&$("reader").classList.contains("on")){
+const el=cur.paras&&cur.paras[chunk.para];
+if(el){el.classList.add("speaking");el.scrollIntoView({block:"center",behavior:"smooth"})}}
+saveAudioPos();ttsUI();
+const u=new SpeechSynthesisUtterance(chunk.text);
+const v=bnVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang="bn-BD";
+u.rate=+$("ttsRate").value||1;
+let advanced=false;const advance=()=>{if(advanced||gen!==tts.gen||!tts.on)return;advanced=true;tts.i++;speakNext(gen)};
+u.onend=advance;u.onerror=e=>{if(e&&(e.error==="interrupted"||e.error==="canceled"))return;advance()};
+try{speechSynthesis.speak(u)}catch(e){stopTTS();toast("এই ফোনে অডিও শোনা যাচ্ছে না")}}
+function syncReaderPage(){if(cur&&tts.book&&cur.id===tts.book.id&&pdf&&pdf===tts.pdfDoc&&$("reader").classList.contains("on")){
+pageNo=tts.page;$("stage").scrollTop=0;showPage()}}
+async function speakPdf(gen){try{const page=await tts.pdfDoc.getPage(tts.page);
+const tc=await page.getTextContent();
+const text=tc.items.map(it=>it.str).join(" ");
+tts.chunks=splitSentences(text).map(t=>({text:t,para:null}));tts.i=0;
+if(!tts.chunks.length){tts.emptyPages++;
+if(tts.page<tts.totalPages&&tts.emptyPages<=tts.totalPages){tts.page++;syncReaderPage();
+setTimeout(()=>{if(gen===tts.gen&&tts.on)speakPdf(gen)},200);return}
+stopTTS();toast("এই PDF-তে পড়ার মতো লেখা পাওয়া যায়নি");return}
+tts.emptyPages=0;syncReaderPage();speakNext(gen)}catch(e){if(gen===tts.gen&&tts.on){stopTTS();toast("PDF-এর লেখা পড়া যায়নি")}}}
+function buildTextChunks(book){const chs=chaptersOf(book.text||"");const chunks=[];let para=0;
+chs.forEach(c=>{if(chs.length>1){splitSentences(c.title).forEach(t=>chunks.push({text:t,para,chapter:c.title}));para++}
+c.body.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).forEach(x=>{
+splitSentences(x).forEach(t=>chunks.push({text:t,para,chapter:c.title}));para++})});
+return chunks}
+async function startTTS(fromStart){if(!cur)return;
+if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){
+toast("এই ব্রাউজারে অডিও শোনার সুবিধা নেই");return}
+const book={id:cur.id,title:cur.title,kind:cur.kind,src:cur.src,text:cur.text};
+const sv=fromStart?null:savedFor(book.id);
+stopTTS();const gen=++tts.gen;tts.on=true;tts.paused=false;tts.i=0;tts.book=book;tts.emptyPages=0;
+if(!bnVoice()&&!tts.warned){tts.warned=true;
+toast("ফোনে বাংলা ভয়েস পাওয়া যায়নি — তবু চেষ্টা করা হচ্ছে, উচ্চারণ ঠিক নাও হতে পারে")}
+wakeOn();clearInterval(tts.keepH);
+tts.keepH=setInterval(()=>{try{if(tts.on&&!tts.paused&&speechSynthesis.paused)speechSynthesis.resume()}catch(e){}},10000);
+if(book.kind==="pdf"&&book.src!=="zen"){tts.pdfMode=true;
+tts.pdfDoc=pdf;tts.totalPages=pdf?pdf.numPages:0;
+tts.page=sv&&sv.page?Math.min(sv.page,tts.totalPages||sv.page):(fromStart?1:pageNo);
+if(sv)toast("আগের জায়গা, পৃষ্ঠা "+tts.page+" থেকে শোনা হচ্ছে");
+ttsUI();speakPdf(gen);return}
+tts.pdfMode=false;tts.chunks=buildTextChunks(book);
+if(!tts.chunks.length){stopTTS();toast("শোনার মতো লেখা নেই");return}
+if(sv&&sv.chunk>0&&sv.chunk<tts.chunks.length){tts.i=sv.chunk;toast("আগের জায়গা ("+sv.percent+"%) থেকে শোনা হচ্ছে")}
+ttsUI();speakNext(gen)}
+function toggleTTS(){if(!tts.on)return;
+try{if(tts.paused){speechSynthesis.resume();tts.paused=false;wakeOn()}
+else{speechSynthesis.pause();tts.paused=true;saveAudioPos();wakeOff()}}catch(e){}
+ttsUI()}
+$("ttsPlay").onclick=()=>startTTS(false);
+$("ttsRestart").onclick=()=>{if(cur)clearAudioPos(cur.id);startTTS(true)};
+$("ttsPause").onclick=toggleTTS;$("maToggle").onclick=toggleTTS;
+$("ttsStop").onclick=()=>{stopTTS();toast("অডিও বন্ধ করা হয়েছে — জায়গা সেভ আছে")};
+$("maStop").onclick=()=>{stopTTS();toast("অডিও বন্ধ করা হয়েছে — জায়গা সেভ আছে")};
+if(window.speechSynthesis&&speechSynthesis.addEventListener)
+speechSynthesis.addEventListener("voiceschanged",()=>{});
+addEventListener("pagehide",()=>{saveAudioPos();try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}});
+ttsUI();
+function closeBook(){$("reader").classList.remove("on");clearSpeakMark();if(pdf&&pdf!==tts.pdfDoc){pdf.destroy()}pdf=null;cur=null;drawBooks();drawHome();ttsUI()}
 function closeBookUI(){if(!requestClose("reader"))closeBook()}
 $("rx").onclick=closeBookUI;
 
