@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#071a1c">
-<meta name="description" content="অটোইন (AutoIn) — Zenovia World বই লাইব্রেরি, ভিডিও প্লেয়ার, এডিটর ও বই প্রকাশ। Read · Learn · Grow">
+<meta name="description" content="জেনোভিয়া স্টুডিও (Zenovia Studio) — Zenovia World বই লাইব্রেরি, ভিডিও প্লেয়ার, এডিটর ও বই প্রকাশ। Read · Learn · Grow">
 <meta property="og:type" content="website">
-<meta property="og:title" content="অটোইন · AutoIn — Zenovia World">
+<meta property="og:title" content="জেনোভিয়া স্টুডিও · Zenovia Studio">
 <meta property="og:description" content="বাংলা বই পড়ুন, ভিডিও দেখুন ও এডিট করুন, নিজের বই প্রকাশ করুন — সব এক অ্যাপে, সম্পূর্ণ ফ্রি। Read · Learn · Grow">
 <meta property="og:image" content="logo.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="অটোইন · AutoIn — Zenovia World">
+<meta name="twitter:title" content="জেনোভিয়া স্টুডিও · Zenovia Studio">
 <meta name="twitter:description" content="বাংলা বই, ভিডিও আর প্রকাশনা — সব এক অ্যাপে, সম্পূর্ণ ফ্রি।">
-<title>অটোইন · AutoIn — Zenovia World</title>
+<title>জেনোভিয়া স্টুডিও · Zenovia Studio</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -284,7 +284,7 @@ main{padding-bottom:calc(124px + env(safe-area-inset-bottom,0px))}
 <body>
 <header><div class="hwrap">
 <div class="logo" aria-hidden="true">অ</div>
-<div><h1>অটোইন <span>AutoIn</span></h1><p>Zenovia World · Read · Learn · Grow</p></div>
+<div><h1>জেনোভিয়া স্টুডিও <span>Zenovia Studio</span></h1><p>Zenovia World · Read · Learn · Grow</p></div>
 <div class="hsp"></div>
 <button class="iconbtn" id="themeBtn" aria-label="থিম বদলান (ডার্ক/লাইট)"></button>
 </div></header>
@@ -476,7 +476,7 @@ main{padding-bottom:calc(124px + env(safe-area-inset-bottom,0px))}
 <!-- লেখা -->
 <section id="write" aria-label="লেখা">
 <h2 style="margin-top:4px">বই লিখুন — শিরোনাম থেকে খসড়া</h2>
-<p class="note">শুধু অধ্যায়ের শিরোনাম লিখুন, অটোইন অফলাইনেই প্রতিটির জন্য বিস্তারিত বাংলা খসড়া অনুচ্ছেদ বানিয়ে দেবে। এটি শুরু করার খসড়া — নিজের ভাষায় সম্পাদনা করে নিন। লেখা নিজে নিজেই সেভ হয়।</p>
+<p class="note">শুধু অধ্যায়ের শিরোনাম লিখুন, জেনোভিয়া স্টুডিও অফলাইনেই প্রতিটির জন্য বিস্তারিত বাংলা খসড়া অনুচ্ছেদ বানিয়ে দেবে। এটি শুরু করার খসড়া — নিজের ভাষায় সম্পাদনা করে নিন। লেখা নিজে নিজেই সেভ হয়।</p>
 <label>বইয়ের নাম</label><input type="text" id="wTitle" placeholder="যেমন: নিস্তব্ধ রাতের ডায়েরি">
 <h3>অধ্যায়ের শিরোনাম</h3>
 <div id="headList"></div>
@@ -768,7 +768,7 @@ $("impJson").addEventListener("change",async e=>{const f=e.target.files[0];e.tar
 try{const data=JSON.parse(await f.text());const arr=Array.isArray(data)?data:(data.books||[]);
 let n=0;arr.forEach(b=>{if(b&&b.title&&b.text&&!zenBooks.some(x=>x.id===b.id)){zenBooks.push({id:b.id||"z"+Date.now()+n,title:String(b.title),author:String(b.author||""),genre:String(b.genre||"আমার বই"),year:b.year||"",rating:+b.rating||0,cover:safeCover(b.cover),desc:String(b.desc||""),text:String(b.text),date:b.date||Date.now()});n++}});
 saveZen();toast(n?n+"টি বই যোগ হয়েছে":"নতুন বই পাওয়া যায়নি");drawBooks();drawHome()}catch(err){toast("এই JSON ফাইল পড়া যায়নি")}});
-$("expHtml").onclick=()=>{const html='<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><title>অটোইন — আমার বই</title><style>body{font-family:sans-serif;max-width:720px;margin:auto;padding:20px;line-height:1.9}article{border-bottom:1px solid #ccc;padding:24px 0}pre{white-space:pre-wrap;font-family:inherit}</style></head><body><h1>Zenovia World — আমার বই</h1>'+
+$("expHtml").onclick=()=>{const html='<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><title>জেনোভিয়া স্টুডিও — আমার বই</title><style>body{font-family:sans-serif;max-width:720px;margin:auto;padding:20px;line-height:1.9}article{border-bottom:1px solid #ccc;padding:24px 0}pre{white-space:pre-wrap;font-family:inherit}</style></head><body><h1>Zenovia World — আমার বই</h1>'+
 zenBooks.map(b=>"<article><h2>"+esc(b.title)+"</h2><p>"+esc(b.author||"")+" · "+esc(b.genre||"")+"</p><p>"+esc(b.desc||"")+"</p><pre>"+esc(b.text||"")+"</pre></article>").join("")+"</body></html>";
 download("autoin-books.html",html,"text/html");toast("HTML সেভ হয়েছে")};
 $("resetSeed").onclick=()=>{if(!confirm("নমুনা বইগুলোতে ফিরে যাবেন? আপনার প্রকাশিত বই থেকে যাবে।"))return;
@@ -848,7 +848,7 @@ label:cur.kind==="pdf"?"পৃষ্ঠা "+pageNo:Math.round(updateReadProg())
 store.set("zen_bookmarks",bm);toast("বুকমার্ক সেভ হয়েছে");renderReaderExtra()};
 $("rCopy").onclick=async()=>{if(!cur)return;
 try{await navigator.clipboard.writeText(cur.text||cur.title);toast("কপি হয়েছে")}catch(e){toast("কপি করা যায়নি")}};
-$("rShare").onclick=async()=>{if(!cur)return;const data={title:cur.title,text:cur.title+" — অটোইন (AutoIn), Zenovia World"};
+$("rShare").onclick=async()=>{if(!cur)return;const data={title:cur.title,text:cur.title+" — জেনোভিয়া স্টুডিও (Zenovia Studio), Zenovia World"};
 if(navigator.share){try{await navigator.share(data)}catch(e){}}
 else{try{await navigator.clipboard.writeText(data.text);toast("শেয়ারের লেখা কপি হয়েছে")}catch(e){toast("শেয়ার করা যায়নি")}}};
 async function renderReaderExtra(){if(!cur||cur.kind==="pdf"){$("readerExtra").innerHTML="";return}
