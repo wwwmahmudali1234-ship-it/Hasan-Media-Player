@@ -358,13 +358,43 @@ body>*{display:none!important}
 #printNotice{display:block!important;font-family:sans-serif;text-align:center;padding:60px 24px;font-size:18px;line-height:1.9;color:#000}
 }
 </style>
+<style>
+/* v18: অভিযোগ জানান */
+#reportHomeBtn{width:100%;margin:0 0 14px;padding:13px 18px;font-size:15.5px}
+#reportSetBtn{width:100%;margin-top:4px}
+#reportPage{position:fixed;inset:0;z-index:55;overflow-y:auto;-webkit-overflow-scrolling:touch;
+padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(40px + env(safe-area-inset-bottom,0px));
+background:var(--bg,#071a1c);color:var(--ink)}
+#reportPage[hidden]{display:none}
+.reportWrap{max-width:720px;margin:auto}
+.reportHead{display:flex;align-items:center;gap:14px;margin:4px 2px 10px}
+.reportHead h2{font-size:23px;margin:0}
+#reportBack{display:inline-flex;align-items:center;gap:4px;background:var(--card);
+border:1px solid var(--line);color:var(--ink);font-family:inherit;font-weight:800;
+font-size:15px;padding:10px 16px;border-radius:99px;cursor:pointer}
+#reportBack:active{transform:scale(.95)}
+.reportField{margin:14px 0}
+.reportField label{display:block;font-size:14px;font-weight:800;color:var(--gold);margin:0 0 7px}
+.reportField select,.reportField input[type=text]{width:100%;background:var(--input);color:var(--ink);
+border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px;font-family:inherit;margin:0}
+.reportField textarea{min-height:96px;resize:vertical;margin:0}
+.reportField select option{color:#111}
+.reportCtx{display:flex;align-items:flex-start;gap:10px;font-size:14.5px;font-weight:600;
+color:var(--ink);margin:16px 0 2px;cursor:pointer;line-height:1.55}
+.reportCtx input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--teal)}
+#reportPreview{white-space:pre-wrap;word-break:break-word;line-height:1.8;font-size:14.5px;
+background:var(--input);border:1px dashed var(--gold);border-radius:16px;
+padding:14px 16px;max-height:260px;overflow:auto;font-family:inherit;margin:6px 0 0;color:var(--ink)}
+.reportBtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.reportBtns .btn{flex:1 1 150px}
+</style>
 </head>
 <body>
 <div id="printNotice">এই বইটি ছাপানো বা PDF করা যাবে না — জেনোভিয়া স্টুডিওতে পড়ুন।<br>Zenovia World · Read · Learn · Grow</div>
 
 <header><div class="hwrap">
 <div class="logo" aria-hidden="true">অ</div>
-<div><h1>জেনোভিয়া স্টুডিও <span>Zenovia Studio</span></h1><p>Zenovia World · Read · Learn · Grow <span id="appVersion" style="display:inline-block;margin-left:4px;padding:0 8px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-weight:700;font-size:11px;vertical-align:1px">সংস্করণ ১৭</span></p></div>
+<div><h1>জেনোভিয়া স্টুডিও <span>Zenovia Studio</span></h1><p>Zenovia World · Read · Learn · Grow <span id="appVersion" style="display:inline-block;margin-left:4px;padding:0 8px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-weight:700;font-size:11px;vertical-align:1px">সংস্করণ ১৮</span></p></div>
 <div class="hsp"></div>
 <button class="iconbtn" id="settingsBtn" aria-label="সেটিংস"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.07-.4.1-.8.1-1.2Z"/></svg></button>
 <button class="iconbtn" id="themeBtn" aria-label="থিম বদলান (ডার্ক/লাইট)"></button>
@@ -372,6 +402,7 @@ body>*{display:none!important}
 <main>
 <!-- হোম / বই -->
 <section id="home" class="on" aria-label="হোম">
+<button class="btn gold" id="reportHomeBtn" type="button">📮 <span class="reportBtnLabel">অভিযোগ জানান</span></button>
 <div class="hero" id="hero"></div>
 <div class="searchbar">
 <div class="grow"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -628,8 +659,13 @@ body>*{display:none!important}
 <div class="row" style="margin:0"><button class="btn alt small" id="setExpJson">এক্সপোর্ট</button><button class="btn alt small" id="setImpJson">ইমপোর্ট</button></div></div>
 </div>
 <div class="glass set-group">
+<h3>📮 <span class="reportBtnLabel">অভিযোগ জানান</span></h3>
+<div class="set-row"><div class="grow"><b class="reportBtnLabel">অভিযোগ জানান</b><small id="reportSettingNote">অ্যাপে কোনো সমস্যা হলে এখান থেকে অভিযোগ জানান। অভিযোগ এলে আগে মাহমুদকে জানিয়ে তাঁর অনুমতি নিয়ে তারপর ঠিক করা হবে।</small></div></div>
+<div class="set-row"><button class="btn gold" id="reportSetBtn" type="button">📮 <span class="reportBtnLabel">অভিযোগ জানান</span></button></div>
+</div>
+<div class="glass set-group">
 <h3>অ্যাপ সম্পর্কে</h3>
-<div class="set-row"><div class="grow"><b>জেনোভিয়া স্টুডিও</b><small>Zenovia World · Read · Learn · Grow</small></div><b style="color:var(--gold)">সংস্করণ ১৭</b></div>
+<div class="set-row"><div class="grow"><b>জেনোভিয়া স্টুডিও</b><small>Zenovia World · Read · Learn · Grow</small></div><b style="color:var(--gold)">সংস্করণ ১৮</b></div>
 <div class="set-row"><div class="grow"><b>বইয়ের সুরক্ষা</b><small>বইয়ের লেখা কপি/ছাপানো বন্ধ রাখা হয়েছে।</small></div></div>
 </div>
 </section>
@@ -649,6 +685,7 @@ body>*{display:none!important}
 <button id="rBookmark" aria-label="বুকমার্ক">বুকমার্ক</button>
 <button id="rCopy" aria-label="কপি করুন">কপি</button>
 <button id="rShare" aria-label="শেয়ার করুন">শেয়ার</button>
+<button id="rReport" type="button" aria-label="অভিযোগ জানান">📮 <span class="reportBtnLabel">অভিযোগ জানান</span></button>
 <button id="rp" aria-label="আগের পৃষ্ঠা">◀</button>
 <button id="rn" aria-label="পরের পৃষ্ঠা">▶</button>
 </div>
@@ -690,6 +727,39 @@ body>*{display:none!important}
 <div id="maProg"><i></i></div>
 <div id="maMeta"><span id="maStatus" role="status"></span>
 <label for="maSleep">ঘুম</label><select id="maSleep" aria-label="ঘুমের টাইমার"><option value="0">বন্ধ</option><option value="15">১৫ মি.</option><option value="30">৩০ মি.</option><option value="60">৬০ মি.</option></select></div>
+</div>
+<div id="reportPage" hidden role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+<div class="reportWrap">
+<div class="reportHead">
+<button id="reportBack" type="button"><span aria-hidden="true">‹</span> <span id="reportBackLabel">ফিরে যান</span></button>
+<h2 id="reportTitle">📮 অভিযোগ জানান</h2>
+</div>
+<div class="glass" style="padding:18px">
+<p class="note" id="reportIntro" style="margin-top:0"></p>
+<div class="reportField"><label for="reportType" id="lblReportType">কী সমস্যা হচ্ছে?</label>
+<select id="reportType">
+<option value="book">বই পড়া / শোনা</option>
+<option value="video">ভিডিও</option>
+<option value="editor">এডিটর</option>
+<option value="other">অন্য সমস্যা</option>
+</select></div>
+<div class="reportField"><label for="reportDesc" id="lblReportDesc">সমস্যাটা লিখুন</label>
+<textarea id="reportDesc" rows="4"></textarea></div>
+<label class="reportCtx" for="reportContext"><input type="checkbox" id="reportContext" checked><span id="lblReportContext">অ্যাপের সংস্করণ আর এখন যে বই পড়ছেন তার নাম/পৃষ্ঠা — সেটাও পাঠান</span></label>
+<p class="note" id="reportContextNote"></p>
+<div class="reportField"><label for="reportContact" id="lblReportContact">আপনার নাম / যোগাযোগ (না দিলেও চলবে)</label>
+<input type="text" id="reportContact" autocomplete="name"></div>
+<div class="reportField"><label id="lblReportPreview">যা পাঠানো হবে, হুবহু তাই এখানে দেখুন</label>
+<pre id="reportPreview"></pre></div>
+<div class="reportBtns">
+<button class="btn gold" id="reportMail" type="button">✉️ <span id="reportMailLabel">ইমেইলে পাঠান</span></button>
+<button class="btn gold" id="reportMessenger" type="button">💬 <span id="reportMessengerLabel">Messenger-এ পাঠান</span></button>
+<button class="btn alt" id="reportShare" type="button">↗ <span id="reportShareLabel">শেয়ার করুন</span></button>
+<button class="btn alt" id="reportCopy" type="button">⧉ <span id="reportCopyLabel">কপি করুন</span></button>
+</div>
+<p class="note" id="reportSendNote"></p>
+</div>
+</div>
 </div>
 <div id="toast" role="status"></div>
 
@@ -1637,7 +1707,7 @@ drawVids();drawMyBooks();saveDraft();showTab("home");
    "লেখার আকার":"Text size","ছোট":"Small","স্বাভাবিক":"Normal","বড়":"Large","শোনা ও ভিডিও":"Listening & video",
    "শোনার গতি":"Listening speed","একটানা শোনা":"Continuous listening","ভিডিওর মান":"Video quality",
    "আপডেট ও ব্যাকআপ":"Updates & backup","অটো-আপডেট":"Auto-update","স্টোরেজ":"Storage","ব্যাকআপ":"Backup",
-   "এক্সপোর্ট":"Export","ইমপোর্ট":"Import","অ্যাপ সম্পর্কে":"About","সংস্করণ ১৭":"Version 16","অটো":"Auto"};
+   "এক্সপোর্ট":"Export","ইমপোর্ট":"Import","অ্যাপ সম্পর্কে":"About","সংস্করণ ১৮":"Version 18","অটো":"Auto"};
   var REV={};Object.keys(DICT).forEach(function(k){REV[DICT[k]]=k;});
   var obs=null;
   function translate(root){
@@ -1711,6 +1781,188 @@ drawVids();drawMyBooks();saveDraft();showTab("home");
     var k=(e.key||"").toLowerCase();
     if((e.ctrlKey||e.metaKey)&&["c","x","p","s","u"].indexOf(k)>-1)e.preventDefault();
   },true);
+})();
+</script>
+<script>
+/* v18: অভিযোগ জানান (complaint system) — additive only */
+(function(){
+  var EMAIL="zenovia-studio@muse.ai", MESSENGER="https://m.me/mamod.shah.5";
+  var I18N={
+   bn:{btn:"অভিযোগ জানান",back:"ফিরে যান",title:"📮 অভিযোগ জানান",
+    settingNote:"অ্যাপে কোনো সমস্যা হলে এখান থেকে অভিযোগ জানান। অভিযোগ এলে আগে মাহমুদকে জানিয়ে তাঁর অনুমতি নিয়ে তারপর ঠিক করা হবে।",
+    intro:"কী সমস্যা হচ্ছে বেছে নিন আর দু-এক লাইনে লিখুন। নিচে হুবহু যা পাঠানো হবে তা দেখা যাবে — পাঠানোর আগে দেখে নিন। আপনার নাম বা যোগাযোগ না দিলেও অভিযোগ পাঠানো যাবে। অভিযোগ এলে আগে মাহমুদকে জানিয়ে তাঁর অনুমতি নিয়ে তারপর ঠিক করা হবে।",
+    type:"কী সমস্যা হচ্ছে?",desc:"সমস্যাটা লিখুন",
+    types:{book:"বই পড়া / শোনা",video:"ভিডিও",editor:"এডিটর",other:"অন্য সমস্যা"},
+    ctx:"অ্যাপের সংস্করণ আর এখন যে বই পড়ছেন তার নাম/পৃষ্ঠা — সেটাও পাঠান",
+    ctxNote:"চালু থাকলে অ্যাপের সংস্করণ আর এখন যে বই পড়ছেন তার নাম ও পৃষ্ঠা/অধ্যায় অভিযোগের সঙ্গে যাবে, যাতে সমস্যাটা খুঁজে পাওয়া যায়। বন্ধ করলে এগুলো যাবে না। বইয়ের লেখা কখনোই পাঠানো হয় না।",
+    contact:"আপনার নাম / যোগাযোগ (না দিলেও চলবে)",
+    preview:"যা পাঠানো হবে, হুবহু তাই এখানে দেখুন",
+    mail:"ইমেইলে পাঠান",messenger:"Messenger-এ পাঠান",share:"শেয়ার করুন",copy:"কপি করুন",
+    sendNote:"“ইমেইলে পাঠান” চাপলে আপনার ফোনের ইমেইল অ্যাপ খুলবে, লেখা তৈরি থাকবে — শুধু পাঠানোর বোতাম চাপলেই হবে। “Messenger-এ পাঠান” চাপলে অভিযোগের লেখাটা কপি হয়ে Messenger খুলবে — সেখানে লেখাটা বসিয়ে (paste করে) পাঠিয়ে দিন। এছাড়া “শেয়ার করুন” বা “কপি করুন” দিয়েও পাঠানো যাবে।",
+    subject:"জেনোভিয়া স্টুডিও অভিযোগ",head:"জেনোভিয়া স্টুডিও অ্যাপ থেকে অভিযোগ",
+    bType:"সমস্যার ধরন: ",bDesc:"সমস্যার বিবরণ: ",bNone:"(লেখা হয়নি)",
+    bVersion:"অ্যাপ সংস্করণ: ",version:"সংস্করণ ১৮",
+    bBook:"বই: ",bPage:"পৃষ্ঠা: ",bChapter:"অধ্যায়: ",bContact:"নাম / যোগাযোগ: ",
+    needDesc:"আগে সমস্যাটা দু-এক লাইনে লিখুন",
+    copied:"অভিযোগ কপি হয়েছে — যেখানে খুশি বসিয়ে পাঠিয়ে দিন",
+    messengerCopied:"লেখাটা কপি হয়ে গেছে — Messenger-এ বসিয়ে পাঠান",
+    copyFail:"কপি করা যায়নি — লেখাটা নিজে কপি করে পাঠান",
+    shared:"অভিযোগ শেয়ার করা হয়েছে"},
+   en:{btn:"Report a problem",back:"Back",title:"📮 Report a problem",
+    settingNote:"If anything goes wrong in the app, report it here. When a complaint arrives, Mahmud is told first and it is fixed only with his permission.",
+    intro:"Choose what went wrong and describe it in a line or two. Exactly what will be sent is shown below — check it before sending. You may send without your name or contact. When a complaint arrives, Mahmud is told first and it is fixed only with his permission.",
+    type:"What went wrong?",desc:"Describe the problem",
+    types:{book:"Reading / listening to books",video:"Video",editor:"Editor",other:"Other problem"},
+    ctx:"Also send the app version and the book/page you are reading now",
+    ctxNote:"When on, the app version and the name and page/chapter of the book you are reading go with the complaint so the problem can be found. When off, they are not sent. Book text is never sent.",
+    contact:"Your name / contact (optional)",
+    preview:"Exactly what will be sent",
+    mail:"Send by email",messenger:"Send on Messenger",share:"Share",copy:"Copy",
+    sendNote:"“Send by email” opens your phone's email app with the text ready — just press send. “Send on Messenger” copies the complaint and opens Messenger — paste it there and send. You can also use “Share” or “Copy”.",
+    subject:"Zenovia Studio complaint",head:"Complaint from the Zenovia Studio app",
+    bType:"Problem type: ",bDesc:"Description: ",bNone:"(not written)",
+    bVersion:"App version: ",version:"Version 18",
+    bBook:"Book: ",bPage:"Page: ",bChapter:"Chapter: ",bContact:"Name / contact: ",
+    needDesc:"Please describe the problem in a line or two first",
+    copied:"Complaint copied — paste it anywhere to send",
+    messengerCopied:"Text copied — paste it in Messenger and send",
+    copyFail:"Could not copy — please copy the text yourself",
+    shared:"Complaint shared"}
+  };
+  function $(id){return document.getElementById(id);}
+  function lang(){try{var c=JSON.parse(localStorage.getItem("zen_settings_v12")||"{}");
+    return c.lang==="en"?"en":"bn";}catch(e){return "bn";}}
+  function L(){return I18N[lang()];}
+  function bnNum(n){return String(n).replace(/[0-9]/g,function(d){return "০১২৩৪৫৬৭৮৯"[+d];});}
+  function num(n){return lang()==="en"?String(n):bnNum(n);}
+  function applyLabels(){
+    var d=L();
+    document.querySelectorAll(".reportBtnLabel").forEach(function(el){el.textContent=d.btn;});
+    var set=function(id,t){var el=$(id);if(el)el.textContent=t;};
+    set("reportSettingNote",d.settingNote);set("reportBackLabel",d.back);
+    set("reportTitle",d.title);set("reportIntro",d.intro);
+    set("lblReportType",d.type);set("lblReportDesc",d.desc);
+    set("lblReportContext",d.ctx);set("reportContextNote",d.ctxNote);
+    set("lblReportContact",d.contact);set("lblReportPreview",d.preview);
+    set("reportMailLabel",d.mail);set("reportMessengerLabel",d.messenger);
+    set("reportShareLabel",d.share);set("reportCopyLabel",d.copy);
+    set("reportSendNote",d.sendNote);
+    var sel=$("reportType");
+    if(sel)[].forEach.call(sel.options,function(o){if(d.types[o.value])o.textContent=d.types[o.value];});
+    drawPreview();
+  }
+  function readingContext(){
+    var r=$("reader");
+    if(!r||!r.classList.contains("on"))return {};
+    try{
+      if(typeof cur==="undefined"||!cur||!cur.title)return {};
+      var out={book:String(cur.title)};
+      if(cur.kind==="pdf"&&cur.src!=="zen"&&typeof pageNo!=="undefined"&&pageNo){
+        out.page=num(pageNo)+((typeof pdf!=="undefined"&&pdf&&pdf.numPages)?" / "+num(pdf.numPages):"");
+      }else if(cur.chapters&&cur.chapters.length>1){
+        var sel=$("rChapter"),i=sel?+sel.value:0;
+        if(cur.chapters[i])out.chapter=cur.chapters[i].title;
+      }
+      return out;
+    }catch(e){return {};}
+  }
+  /*REPORT_BODY_START*/
+  function complaintBody(f){
+    var d=I18N[f.lang]||I18N.bn;
+    var lines=[d.head,"",
+      d.bType+(d.types[f.type]||f.type),
+      d.bDesc+(f.desc&&f.desc.trim()?f.desc.trim():d.bNone)];
+    if(f.includeContext){
+      lines.push(d.bVersion+d.version);
+      if(f.book)lines.push(d.bBook+f.book);
+      if(f.page)lines.push(d.bPage+f.page);
+      if(f.chapter)lines.push(d.bChapter+f.chapter);
+    }
+    if(f.contact&&f.contact.trim())lines.push(d.bContact+f.contact.trim());
+    return lines.join("\n");
+  }
+  /*REPORT_BODY_END*/
+  function fields(){
+    var c=readingContext();
+    return {lang:lang(),type:$("reportType").value,desc:$("reportDesc").value,
+      contact:$("reportContact").value,includeContext:$("reportContext").checked,
+      book:c.book||"",page:c.page||"",chapter:c.chapter||""};
+  }
+  function drawPreview(){var el=$("reportPreview");if(el)el.textContent=complaintBody(fields());}
+  function saveLast(){var f=fields();
+    try{localStorage.setItem("zen_last_complaint",JSON.stringify(
+      {type:f.type,desc:f.desc,contact:f.contact,includeContext:f.includeContext,ts:Date.now()}));}catch(e){}}
+  function closeUI(){saveLast();$("reportPage").hidden=true;}
+  function openReport(){
+    applyLabels();
+    try{var last=JSON.parse(localStorage.getItem("zen_last_complaint")||"null");
+      if(last){if(last.type)$("reportType").value=last.type;
+        if(typeof last.desc==="string")$("reportDesc").value=last.desc;
+        if(typeof last.contact==="string")$("reportContact").value=last.contact;
+        if(typeof last.includeContext==="boolean")$("reportContext").checked=last.includeContext;}
+    }catch(e){}
+    $("reportPage").hidden=false;$("reportPage").scrollTop=0;drawPreview();
+    if(typeof pushLayer==="function")pushLayer("report",closeUI);
+    $("reportBack").focus({preventScroll:true});
+  }
+  function closeReport(){
+    if($("reportPage").hidden)return;
+    if(typeof requestClose==="function"&&requestClose("report"))return;
+    closeUI();
+  }
+  function ready(){
+    if(!$("reportDesc").value.trim()){
+      if(typeof toast==="function")toast(L().needDesc);
+      $("reportDesc").focus();return false;}
+    saveLast();return true;
+  }
+  function copyText(text,msg){
+    var done=function(){if(typeof toast==="function")toast(msg);return true;};
+    var fallback=function(){
+      try{var ta=document.createElement("textarea");ta.value=text;
+        ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);
+        ta.select();var ok=document.execCommand("copy");ta.remove();
+        if(ok)return done();throw new Error("copy failed");}
+      catch(e){if(typeof toast==="function")toast(L().copyFail);return false;}
+    };
+    if(navigator.clipboard&&navigator.clipboard.writeText)
+      return navigator.clipboard.writeText(text).then(done,fallback);
+    return Promise.resolve(fallback());
+  }
+  ["reportHomeBtn","reportSetBtn","rReport"].forEach(function(id){
+    var el=$(id);if(el)el.onclick=openReport;});
+  $("reportBack").onclick=closeReport;
+  ["reportType","reportDesc","reportContact","reportContext"].forEach(function(id){
+    var el=$(id);if(!el)return;
+    el.addEventListener("input",drawPreview);
+    el.addEventListener("change",drawPreview);});
+  $("reportMail").onclick=function(){
+    if(!ready())return;
+    location.href="mailto:"+EMAIL+"?subject="+encodeURIComponent(L().subject)+
+      "&body="+encodeURIComponent(complaintBody(fields()));};
+  $("reportMessenger").onclick=function(){
+    if(!ready())return;
+    var text=complaintBody(fields());
+    var win=window.open("about:blank","_blank");
+    copyText(text,L().messengerCopied).then(function(copied){
+      if(win&&!win.closed){try{win.location.href=MESSENGER;}catch(e){location.href=MESSENGER;}}
+      else location.href=MESSENGER;
+      if(!copied&&typeof toast==="function")toast(L().copyFail);
+    });};
+  $("reportShare").onclick=function(){
+    if(!ready())return;
+    var text=complaintBody(fields());
+    if(navigator.share){
+      navigator.share({title:L().subject,text:text}).then(function(){
+        if(typeof toast==="function")toast(L().shared);
+      },function(e){if(e&&e.name!=="AbortError")copyText(text,L().copied);});
+    }else copyText(text,L().copied);};
+  $("reportCopy").onclick=function(){if(ready())copyText(complaintBody(fields()),L().copied);};
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&!$("reportPage").hidden)closeReport();});
+  var seg=$("setLang");
+  if(seg)seg.addEventListener("click",function(){setTimeout(applyLabels,60);});
+  applyLabels();
 })();
 </script>
 </body>
